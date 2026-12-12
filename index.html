@@ -150,12 +150,12 @@
     .mail-item:hover { background-color: #0f1b33; }
     .mail-item.active { background-color: #172554; border-left: 4px solid #3b82f6; }
     .mail-sender { font-weight: bold; color: #93c5fd; font-size: 14px; margin-bottom: 4px; }
-    .mail-subject { color: #ffffff; font-size: 14px; margin-bottom: 4px; }
+    .mail-subject { color: #ffffff; font-size: calc(14px + 0.5rem); font-weight: 600; margin-bottom: 4px; }
     .mail-preview { color: #64748b; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .mail-view { flex: 1; padding: 32px; overflow-y: auto; background-color: #05080f; }
     .view-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
-    .view-subject { font-size: 24px; color: #3b82f6; }
+    .view-subject { font-size: calc(14px + 0.5rem); font-weight: 600; color: #3b82f6; }
     .view-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .view-meta { color: #94a3b8; font-size: 13px; padding-bottom: 16px; border-bottom: 1px solid #1e293b; margin-bottom: 24px; }
     .view-body { line-height: 1.6; color: #e2e8f0; font-size: 15px; white-space: pre-wrap; word-break: break-word; }
@@ -454,6 +454,16 @@
     const PERMAIL_CLIENT_ID = "429011282212-229g1jhdmfr2gufs9g6hojnlid4r7nvb.apps.googleusercontent.com";
     const GMAIL_READONLY_SCOPE = "https://www.googleapis.com/auth/gmail.readonly";
 
+    const COMPANIAS_BLOQUEADAS = [
+      "google", "epicgames", "epic games", "youtube", "microsoft", "apple",
+      "amazon", "meta", "facebook", "instagram", "whatsapp", "sony",
+      "playstation", "nintendo", "xbox", "steam", "valve", "roblox",
+      "discord", "spotify", "netflix", "tiktok", "twitter", "openai",
+      "paypal", "samsung", "nvidia", "intel", "amd", "ubisoft",
+      "activision", "blizzard", "rockstar", "ea", "electronicarts",
+      "electronic arts", "permail", "permailofficial", "permail official"
+    ];
+
     let permailTokenClient = null;
     let accessTokenGmailActual = null;
 
@@ -546,9 +556,23 @@
 
     function esperar(ms = DELAY_MS) { return new Promise(resolve => setTimeout(resolve, ms)); }
     function normalizarEmail(email) { return (email || "").trim().toLowerCase(); }
+    function formatearEmailPermail(email) {
+      const limpio = normalizarEmail(email);
+      if (limpio === "permailcontact@permail.es") return "PermailContact@permail.es";
+      return limpio;
+    }
+    function esNombreCompaniaProhibido(texto) {
+      const limpio = (texto || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+      if (!limpio) return false;
+      return COMPANIAS_BLOQUEADAS.some(c => {
+        const compania = c.replace(/[^a-z0-9]/g, "");
+        return limpio === compania || limpio.includes(compania);
+      });
+    }
     function capitalizarPrimera(texto) {
       const limpio = (texto || "").trim();
       if (!limpio) return "";
+      if (limpio.toLowerCase() === "permailcontact") return "PermailContact";
       return limpio.charAt(0).toUpperCase() + limpio.slice(1);
     }
 
@@ -620,6 +644,11 @@ Att. TociDevs`,
       const pass = document.getElementById("regPass").value;
       if (!rawUser) return;
 
+      if (rawUser !== "permailcontact" && esNombreCompaniaProhibido(rawUser)) {
+        mostrarEstado("No puedes usar el nombre de una compañía.", true);
+        return;
+      }
+
       await esperar();
       const email = normalizarEmail(rawUser + "@permail.es");
       const cuentas = obtenerCuentas();
@@ -674,12 +703,13 @@ Att. TociDevs`,
       const cuentas = obtenerCuentas();
       const cuenta = cuentas[usuarioActual] || {};
       const nombre = cuenta.profileName || capitalizarPrimera(usuarioActual.split("@")[0]);
+      const emailVisible = formatearEmailPermail(usuarioActual);
 
       document.getElementById("headerProfileName").textContent = nombre;
-      document.getElementById("userBadge").textContent = usuarioActual;
+      document.getElementById("userBadge").textContent = emailVisible;
       document.getElementById("linkedBadge").textContent = cuenta.linkedGmail ? "Vinculado: " + cuenta.linkedGmail : "Sin correo vinculado";
       document.getElementById("menuProfileName").textContent = nombre;
-      document.getElementById("menuProfileEmail").textContent = usuarioActual;
+      document.getElementById("menuProfileEmail").textContent = emailVisible;
       document.getElementById("avatarBtn").textContent = nombre.charAt(0).toUpperCase() || "U";
     }
 
@@ -724,7 +754,7 @@ Att. TociDevs`,
 
       const cuentas = obtenerCuentas();
       document.getElementById("newProfileName").value = cuentas[usuarioActual]?.profileName || "";
-      document.getElementById("newEmailUser").value = usuarioActual.split("@")[0] || "";
+      document.getElementById("newEmailUser").value = formatearEmailPermail(usuarioActual).split("@")[0] || "";
       document.getElementById("currentPassInput").value = "";
       document.getElementById("newPassInput1").value = "";
       document.getElementById("newPassInput2").value = "";
@@ -778,9 +808,13 @@ Att. TociDevs`,
       e.preventDefault();
       const nuevoNombre = document.getElementById("newProfileName").value.trim();
       if (!nuevoNombre) return;
+      if (nuevoNombre.toLowerCase() !== "permailcontact" && esNombreCompaniaProhibido(nuevoNombre)) {
+        mostrarEstadoAjustes("No puedes usar el nombre de una compañía.", true);
+        return;
+      }
       await esperar();
       const cuentas = obtenerCuentas();
-      cuentas[usuarioActual].profileName = nuevoNombre;
+      cuentas[usuarioActual].profileName = nuevoNombre.toLowerCase() === "permailcontact" ? "PermailContact" : nuevoNombre;
       guardarCuentas(cuentas);
       actualizarCabeceraPerfil();
       mostrarEstadoAjustes("Nombre de perfil guardado.");
@@ -790,6 +824,11 @@ Att. TociDevs`,
       e.preventDefault();
       const rawNuevo = document.getElementById("newEmailUser").value.trim().toLowerCase().replace(/[^a-z0-9._-]/g, "");
       if (!rawNuevo) return;
+
+      if (rawNuevo !== "permailcontact" && esNombreCompaniaProhibido(rawNuevo)) {
+        mostrarEstadoAjustes("No puedes usar el nombre de una compañía.", true);
+        return;
+      }
 
       await esperar();
       const nuevoEmail = normalizarEmail(rawNuevo + "@permail.es");
@@ -811,7 +850,7 @@ Att. TociDevs`,
       localStorage.setItem("permail_current_session", nuevoEmail);
       actualizarCabeceraPerfil();
       await recargarBandeja();
-      mostrarEstadoAjustes("Correo actualizado a " + nuevoEmail);
+      mostrarEstadoAjustes("Correo actualizado a " + formatearEmailPermail(nuevoEmail));
     }
 
     function actualizarEstadoPestanasCarpeta() {
@@ -868,9 +907,12 @@ Att. TociDevs`,
       visibles.forEach((correo) => {
         const div = document.createElement("div");
         div.className = "mail-item";
-        const etiquetaPersona = correo.carpeta === "sent" ? `Para: ${correo.destinatario}` : `De: ${correo.remitente}`;
+        const destinatarioVisible = formatearEmailPermail(correo.destinatario);
+        const cabeceraItem = correo.carpeta === "sent"
+          ? `<div class="mail-sender">Para: ${destinatarioVisible}</div>`
+          : "";
         div.innerHTML = `
-          <div class="mail-sender">${etiquetaPersona}</div>
+          ${cabeceraItem}
           <div class="mail-subject">${correo.asunto}</div>
           <div class="mail-preview">${correo.cuerpo}</div>
         `;
@@ -886,9 +928,11 @@ Att. TociDevs`,
     }
 
     function renderDetalleCorreo(correo) {
+      const remitenteVisible = formatearEmailPermail(correo.remitente);
+      const destinatarioVisible = formatearEmailPermail(correo.destinatario);
       const metaTexto = correo.carpeta === "sent"
-        ? `De: <strong>${correo.remitente}</strong> · Para: <strong>${correo.destinatario}</strong> · ${correo.fecha}`
-        : `De: <strong>${correo.remitente}</strong> · ${correo.fecha}`;
+        ? `De: <strong>${remitenteVisible}</strong> · Para: <strong>${destinatarioVisible}</strong> · ${correo.fecha}`
+        : `De: <strong>${remitenteVisible}</strong> · ${correo.fecha}`;
 
       let botonesHtml = "";
       if (correo.carpeta !== "trash") {
@@ -967,13 +1011,6 @@ Att. TociDevs`,
         return;
       }
 
-      const cuentas = obtenerCuentas();
-      if (!cuentas[para]) {
-        sendStatus.className = "status-text error";
-        sendStatus.textContent = "Esa cuenta @permail.es no existe.";
-        return;
-      }
-
       sendBtn.disabled = true;
       sendStatus.className = "status-text ok";
       sendStatus.textContent = "Enviando...";
@@ -981,17 +1018,21 @@ Att. TociDevs`,
 
       try {
         const fecha = new Date().toLocaleString();
+        asegurarBuzon(usuarioActual);
+        asegurarBuzon(para);
         const buzones = obtenerBuzones();
 
         if (!Array.isArray(buzones[para])) buzones[para] = [];
         if (!Array.isArray(buzones[usuarioActual])) buzones[usuarioActual] = [];
 
         const detectadoSpam = esSpamAutomatico(asunto, cuerpo, usuarioActual);
+        const remitenteFormateado = formatearEmailPermail(usuarioActual);
+        const destinatarioFormateado = formatearEmailPermail(para);
 
         buzones[usuarioActual].unshift({
           id: "m_" + Date.now() + "_s",
-          remitente: usuarioActual,
-          destinatario: para,
+          remitente: remitenteFormateado,
+          destinatario: destinatarioFormateado,
           asunto,
           fecha,
           cuerpo,
@@ -1000,8 +1041,8 @@ Att. TociDevs`,
 
         buzones[para].unshift({
           id: "m_" + Date.now() + "_r",
-          remitente: usuarioActual,
-          destinatario: para,
+          remitente: remitenteFormateado,
+          destinatario: destinatarioFormateado,
           asunto,
           fecha,
           cuerpo,
