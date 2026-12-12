@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Permail</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1120'/%3E%3Crect x='12' y='18' width='40' height='28' rx='4' fill='none' stroke='%233b82f6' stroke-width='4'/%3E%3Cpath d='M13 20l19 15 19-15' fill='none' stroke='%2360a5fa' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
     body { background-color: #05080f; color: #e2e8f0; height: 100vh; display: flex; flex-direction: column; }
@@ -372,59 +373,98 @@
     const REMITENTE_OFICIAL = "PermailOfficial@permail.es";
     let usuarioActual = null;
     let carpetaActual = "all";
-    let esperandoRetornoGoogle = false;
-    const GOOGLE_CHOOSER_URL = "https://accounts.google.com/AccountChooser";
-    const GOOGLE_CONSENT_URL = "https://accounts.google.com/AccountChooser";
-    const PERMAIL_OAUTH_CONFIG = {
-      appName: "Permail",
-      redirectUri: "gis_transform",
-      scope: "openid profile email https://www.googleapis.com/auth/gmail.readonly",
-      prompt: "select_account",
-      responseType: "token permission",
-      responseMode: "form_post"
-    };
 
-    function generarTodosLosCorreosGmail(gmailAddr) {
-      const ahora = new Date().toLocaleString();
-      const usuario = gmailAddr.split("@")[0];
-      return [
-        {
-          id: "gm_all_" + Date.now() + "_1",
-          remitente: "seguridad@google-sync.local",
-          destinatario: usuarioActual,
-          asunto: "Cuenta vinculada a Permail: " + gmailAddr,
-          fecha: ahora,
-          cuerpo: `Dirección vinculada: ${gmailAddr}\nUsuario: ${usuario}\nAlcance: ${PERMAIL_OAUTH_CONFIG.scope}`,
-          carpeta: "inbox"
-        },
-        {
-          id: "gm_all_" + Date.now() + "_2",
-          remitente: "recibos@tienda-ejemplo.local",
-          destinatario: usuarioActual,
-          asunto: "Confirmación de compra (" + gmailAddr + ")",
-          fecha: ahora,
-          cuerpo: `Mensaje sincronizado para ${gmailAddr}:\nTu pedido ha sido procesado correctamente.`,
-          carpeta: "inbox"
-        },
-        {
-          id: "gm_all_" + Date.now() + "_3",
-          remitente: "avisos@servicio-correo.local",
-          destinatario: usuarioActual,
-          asunto: "Recordatorio importante para " + gmailAddr,
-          fecha: ahora,
-          cuerpo: `Correo cargado en Permail desde la dirección ${gmailAddr}.`,
-          carpeta: "inbox"
-        },
-        {
-          id: "gm_all_" + Date.now() + "_4",
-          remitente: "boletin@noticias-permail.local",
-          destinatario: usuarioActual,
-          asunto: "Todos los correos de " + gmailAddr + " listos",
-          fecha: ahora,
-          cuerpo: `Se han cargado los correos de ${gmailAddr} en tu bandeja de Permail.`,
-          carpeta: "inbox"
+    const PERMAIL_CLIENT_ID = "429011282212-229g1jhdmfr2gufs9g6hojnlid4r7nvb.apps.googleusercontent.com";
+    const GMAIL_READONLY_SCOPE = "https://www.googleapis.com/auth/gmail.readonly";
+
+    let permailTokenClient = null;
+    let accessTokenGmailActual = null;
+
+    function inicializarGoogleOAuthPermail() {
+      if (!window.google || !google.accounts || !google.accounts.oauth2) return false;
+      permailTokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: PERMAIL_CLIENT_ID,
+        scope: GMAIL_READONLY_SCOPE,
+        callback: async (respuestaToken) => {
+          if (respuestaToken.error) {
+            console.error("Error OAuth:", respuestaToken);
+            mostrarEstadoAjustes("Error de autenticación con Google: " + respuestaToken.error, true);
+            return;
+          }
+          accessTokenGmailActual = respuestaToken.access_token;
+          await cargarPerfilYCorreosGmail(accessTokenGmailActual);
         }
-      ];
+      });
+      return true;
+    }
+
+    function abrirPestanaVinculacionGoogle() {
+      if (!usuarioActual) return;
+      if (!permailTokenClient && !inicializarGoogleOAuthPermail()) {
+        alert("Google Identity Services aún está cargando. Espera 2 segundos y vuelve a pulsar Vincular!.");
+        return;
+      }
+      permailTokenClient.requestAccessToken({ prompt: "select_account consent" });
+    }
+
+    async function cargarPerfilYCorreosGmail(token) {
+      try {
+        const headers = { Authorization: `Bearer ${token}` };
+
+        const perfilRes = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/profile", { headers });
+        const perfil = await perfilRes.json();
+        const emailVinculado = normalizarEmail(perfil.emailAddress || "");
+
+        if (!emailVinculado) {
+          throw new Error("No se pudo obtener la dirección de Gmail vinculada.");
+        }
+
+        const listaRes = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/messages?maxResults=30", { headers });
+        const lista = await listaRes.json();
+        const mensajesIds = lista.messages || [];
+
+        const correosCargados = await Promise.all(
+          mensajesIds.map(async (item, idx) => {
+            const msgRes = await fetch(
+              `https://gmail.googleapis.com/gmail/v1/users/me/messages/${item.id}?format=metadata&metadataHeaders=Subject&metadataHeaders=From&metadataHeaders=Date`,
+              { headers }
+            );
+            const msg = await msgRes.json();
+            const getHeader = (name) => (msg.payload?.headers || []).find((h) => h.name === name)?.value || "";
+            return {
+              id: "gm_" + msg.id + "_" + idx,
+              remitente: getHeader("From") || emailVinculado,
+              destinatario: usuarioActual,
+              asunto: getHeader("Subject") || "(Sin asunto)",
+              fecha: getHeader("Date") || new Date().toLocaleString(),
+              cuerpo: msg.snippet || "(Sin vista previa)",
+              carpeta: "inbox"
+            };
+          })
+        );
+
+        const cuentas = obtenerCuentas();
+        if (!cuentas[usuarioActual]) cuentas[usuarioActual] = {};
+        cuentas[usuarioActual].linkedGmail = emailVinculado;
+        guardarCuentas(cuentas);
+
+        asegurarBuzon(usuarioActual);
+        const buzones = obtenerBuzones();
+        const actuales = Array.isArray(buzones[usuarioActual]) ? buzones[usuarioActual] : [];
+        const idsExistentes = new Set(actuales.map(m => m.id));
+        const nuevosUnicos = correosCargados.filter(m => !idsExistentes.has(m.id));
+        buzones[usuarioActual] = [...nuevosUnicos, ...actuales];
+        guardarBuzones(buzones);
+
+        document.getElementById("confirmLinkModal").style.display = "none";
+        refrescarEstadoVinculacionAjustes();
+        actualizarCabeceraPerfil();
+        mostrarEstadoAjustes("Cuenta vinculada: " + emailVinculado);
+        await recargarBandeja();
+      } catch (err) {
+        console.error("Error cargando Gmail:", err);
+        mostrarEstadoAjustes("Error al cargar correos de Gmail. Revisa la consola (F12).", true);
+      }
     }
 
     function esperar(ms = DELAY_MS) { return new Promise(resolve => setTimeout(resolve, ms)); }
@@ -471,67 +511,9 @@ Att. TociDevs`,
       guardarBuzones(buzones);
     }
 
-    function generarCorreosSimuladosGmail(gmailAddr) {
-      const ahora = new Date().toLocaleString();
-      return [
-        {
-          id: "gm_sync_" + Date.now() + "_1",
-          remitente: gmailAddr,
-          destinatario: usuarioActual,
-          asunto: "Correo sincronizado de " + gmailAddr,
-          fecha: ahora,
-          cuerpo: `Correos cargados para la cuenta vinculada ${gmailAddr}.\n\nGuardado en tu buzón local de Permail.`,
-          carpeta: "inbox"
-        },
-        {
-          id: "gm_sync_" + Date.now() + "_2",
-          remitente: "notificaciones@permail.es",
-          destinatario: usuarioActual,
-          asunto: "Vinculación actualizada: " + gmailAddr,
-          fecha: ahora,
-          cuerpo: `Se ha vinculado ${gmailAddr} a ${usuarioActual}.\n\nPuedes cambiar de cuenta cuando quieras desde Ajustes -> Vincular correo.`,
-          carpeta: "inbox"
-        }
-      ];
-    }
-
-   function abrirPestanaVinculacionGoogle() {
-      const destinoActual = encodeURIComponent(window.location.href);
-      const urlChooser = `https://accounts.google.com/AccountChooser?continue=${destinoActual}`;
-      window.open(urlChooser, "_blank", "noopener,noreferrer");
-
-      const actualVinculado = obtenerCuentas()[usuarioActual]?.linkedGmail || "";
-      document.getElementById("confirmGmailInput").value = actualVinculado;
-      document.getElementById("confirmLinkStatus").textContent = "";
-      document.getElementById("confirmLinkModal").style.display = "flex";
-    }
-
     async function confirmarVinculacionGmail(e) {
       e.preventDefault();
-      const gmailLimpio = normalizarEmail(document.getElementById("confirmGmailInput").value);
-      const statusEl = document.getElementById("confirmLinkStatus");
-
-      if (!gmailLimpio.endsWith("@gmail.com") || gmailLimpio.startsWith("@gmail.com")) {
-        statusEl.className = "status-text error";
-        statusEl.textContent = "Introduce una dirección @gmail.com válida.";
-        return;
-      }
-
-      await esperar(300);
-      const cuentas = obtenerCuentas();
-      if (!cuentas[usuarioActual]) cuentas[usuarioActual] = {};
-      cuentas[usuarioActual].linkedGmail = gmailLimpio;
-      guardarCuentas(cuentas);
-
-      const buzones = obtenerBuzones();
-      if (!Array.isArray(buzones[usuarioActual])) buzones[usuarioActual] = [];
-      buzones[usuarioActual] = [...generarCorreosSimuladosGmail(gmailLimpio), ...buzones[usuarioActual]];
-      guardarBuzones(buzones);
-
-      document.getElementById("confirmLinkModal").style.display = "none";
-      refrescarEstadoVinculacionAjustes();
-      actualizarCabeceraPerfil();
-      await recargarBandeja();
+      abrirPestanaVinculacionGoogle();
     }
 
     function esSpamAutomatico(asunto, cuerpo, remitente) {
@@ -968,6 +950,7 @@ Att. TociDevs`,
     });
 
     window.onload = async () => {
+      inicializarGoogleOAuthPermail();
       const sesion = normalizarEmail(localStorage.getItem("permail_current_session"));
       const cuentas = obtenerCuentas();
       if (sesion && cuentas[sesion]) {
