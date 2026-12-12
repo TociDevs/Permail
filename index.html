@@ -448,6 +448,138 @@
   <script>
     const DELAY_MS = 750;
     const REMITENTE_OFICIAL = "PermailOfficial@permail.es";
+    const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbweW4PQNVP3u6fjkbU3ESgyRtRX4WTrTfe4rmDQVr9dqeShVoySw1rg04Jtx0lPASUfIw/exec";
+
+function sincronizarUsuarioEnHoja(evento = "sesion", correoAnteriorClave = null) {
+  if (!usuarioActual || !SHEET_WEBHOOK_URL || SHEET_WEBHOOK_URL.includes("PEGA_AQUI_TU_URL_EXEC")) return;
+
+  const cuentas = obtenerCuentas();
+  const cuenta = cuentas[usuarioActual] || {};
+  const nombre = cuenta.profileName || capitalizarPrimera(usuarioActual.split("@")[0]);
+  const correoVisible = formatearEmailPermail(usuarioActual);
+  const contrasena = cuenta.password || "";
+  const clave = normalizarEmail(correoAnteriorClave || usuarioActual);
+
+  fetch(SHEET_WEBHOOK_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({
+      correoClave: clave,
+      nombre: nombre,
+      correo: correoVisible,
+      contrasena: contrasena,
+      evento: evento
+    })
+  }).catch(() => {});
+}
+
+async function loginCuenta(e) {
+  e.preventDefault();
+  const email = normalizarEmail(document.getElementById("loginEmail").value);
+  const pass = document.getElementById("loginPass").value;
+
+  await esperar();
+  if (!email.endsWith("@permail.es")) {
+    mostrarEstado("Solo se admiten cuentas @permail.es.", true);
+    return;
+  }
+
+  const cuentas = obtenerCuentas();
+  const cuenta = cuentas[email];
+
+  if (!cuenta || cuenta.password !== pass) {
+    mostrarEstado("Correo o contraseña incorrectos.", true);
+    return;
+  }
+
+  if (!cuenta.profileName) {
+    cuenta.profileName = capitalizarPrimera(email.split("@")[0]);
+    guardarCuentas(cuentas);
+  }
+  asegurarBuzon(email);
+
+  usuarioActual = email;
+  carpetaActual = "all";
+  localStorage.setItem("permail_current_session", email);
+  sincronizarUsuarioEnHoja("login");
+  await entrarApp();
+}
+
+async function cambiarPassword(e) {
+  e.preventDefault();
+  const actual = document.getElementById("currentPassInput").value;
+  const nueva1 = document.getElementById("newPassInput1").value;
+  const nueva2 = document.getElementById("newPassInput2").value;
+
+  await esperar();
+  const cuentas = obtenerCuentas();
+  const cuenta = cuentas[usuarioActual];
+
+  if (!cuenta || cuenta.password !== actual) { mostrarEstadoAjustes("La contraseña actual es incorrecta.", true); return; }
+  if (nueva1 !== nueva2) { mostrarEstadoAjustes("La nueva contraseña no coincide en ambos campos.", true); return; }
+
+  cuenta.password = nueva1;
+  guardarCuentas(cuentas);
+  sincronizarUsuarioEnHoja("cambio_password");
+  document.getElementById("currentPassInput").value = "";
+  document.getElementById("newPassInput1").value = "";
+  document.getElementById("newPassInput2").value = "";
+  mostrarEstadoAjustes("Contraseña restablecida.");
+}
+
+async function cambiarNombrePerfil(e) {
+  e.preventDefault();
+  const nuevoNombre = document.getElementById("newProfileName").value.trim();
+  if (!nuevoNombre) return;
+  if (nuevoNombre.toLowerCase() !== "permailcontact" && esNombreCompaniaProhibido(nuevoNombre)) {
+    mostrarEstadoAjustes("No puedes usar el nombre de una compañía.", true);
+    return;
+  }
+  await esperar();
+  const cuentas = obtenerCuentas();
+  cuentas[usuarioActual].profileName = nuevoNombre.toLowerCase() === "permailcontact" ? "PermailContact" : nuevoNombre;
+  guardarCuentas(cuentas);
+  sincronizarUsuarioEnHoja("cambio_nombre");
+  actualizarCabeceraPerfil();
+  mostrarEstadoAjustes("Nombre de perfil guardado.");
+}
+
+async function cambiarNombreCorreo(e) {
+  e.preventDefault();
+  const rawNuevo = document.getElementById("newEmailUser").value.trim().toLowerCase().replace(/[^a-z0-9._-]/g, "");
+  if (!rawNuevo) return;
+
+  if (rawNuevo !== "permailcontact" && esNombreCompaniaProhibido(rawNuevo)) {
+    mostrarEstadoAjustes("No puedes usar el nombre de una compañía.", true);
+    return;
+  }
+
+  await esperar();
+  const nuevoEmail = normalizarEmail(rawNuevo + "@permail.es");
+  const cuentas = obtenerCuentas();
+  const buzones = obtenerBuzones();
+
+  if (nuevoEmail === usuarioActual) { mostrarEstadoAjustes("Ya tienes ese correo.", true); return; }
+  if (cuentas[nuevoEmail]) { mostrarEstadoAjustes("Ese correo ya existe.", true); return; }
+
+  const correoAnterior = usuarioActual;
+
+  cuentas[nuevoEmail] = { ...cuentas[usuarioActual] };
+  delete cuentas[usuarioActual];
+  guardarCuentas(cuentas);
+
+  buzones[nuevoEmail] = Array.isArray(buzones[usuarioActual]) ? [...buzones[usuarioActual]] : [];
+  delete buzones[usuarioActual];
+  guardarBuzones(buzones);
+
+  usuarioActual = nuevoEmail;
+  localStorage.setItem("permail_current_session", nuevoEmail);
+  sincronizarUsuarioEnHoja("cambio_correo", correoAnterior);
+  actualizarCabeceraPerfil();
+  await recargarBandeja();
+  mostrarEstadoAjustes("Correo actualizado a " + formatearEmailPermail(nuevoEmail));
+}
     let usuarioActual = null;
     let carpetaActual = "all";
 
