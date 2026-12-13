@@ -94,7 +94,7 @@
     .form-group { margin-bottom: 14px; }
     label { display: block; font-size: 12px; color: #93c5fd; margin-bottom: 5px; }
     .input-row { display: flex; align-items: center; }
-    input, textarea {
+    input, textarea, select {
       width: 100%;
       padding: 10px 12px;
       background-color: #05080f;
@@ -104,7 +104,7 @@
       font-size: 14px;
       outline: none;
     }
-    input:focus, textarea:focus { border-color: #3b82f6; }
+    input:focus, textarea:focus, select:focus { border-color: #3b82f6; }
     .domain-tag { background-color: #111c35; border: 1px solid #1e3a8a; border-left: none; padding: 10px 12px; border-radius: 0 6px 6px 0; color: #60a5fa; font-size: 14px; font-weight: 600; }
     .input-with-tag { border-radius: 6px 0 0 6px; }
 
@@ -160,7 +160,30 @@
     .view-subject { font-size: calc(14px + 0.5rem); font-weight: 600; color: #3b82f6; }
     .view-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .view-meta { color: #94a3b8; font-size: 13px; padding-bottom: 16px; border-bottom: 1px solid #1e293b; margin-bottom: 24px; }
-    .view-body { line-height: 1.6; color: #e2e8f0; font-size: calc(15px + 0.5rem); white-space: pre-wrap; word-break: break-word; }
+    .view-body { line-height: 1.6; color: #e2e8f0; font-size: 15px; word-break: break-word; }
+    .view-body.plain-text { white-space: pre-wrap; font-size: calc(15px + 0.3rem); }
+    .view-body img { max-width: 100%; height: auto; border-radius: 8px; margin: 8px 0; display: block; }
+    .view-body img.firma-dibujo { height: 90px; max-height: 360px; max-width: 100%; width: auto; background: rgba(255,255,255,0.06); padding: 6px; }
+    .view-body a { color: #60a5fa; text-decoration: underline; word-break: break-all; }
+    .view-body table { max-width: 100%; }
+    .gmail-rich-card {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 10px;
+      background-color: #0a1120;
+      border: 1px solid #1e3a8a;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 440px;
+    }
+    .gmail-rich-card img.portada-correo {
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin: 0;
+    }
     .mail-links-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
     .mail-action-btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 8px; background-color: #2563eb; color: #ffffff; font-size: 14px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; }
     .mail-action-btn:hover { background-color: #1d4ed8; }
@@ -171,11 +194,185 @@
     .linked-info-box { margin-top: 18px; padding: 12px 14px; border-radius: 8px; background-color: #0a1120; border: 1px solid #1e3a8a; color: #34d399; font-size: 13px; }
 
     .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); justify-content: center; align-items: center; padding: 20px; z-index: 100; }
-    .modal-box { background-color: #0a1120; border: 1px solid #2563eb; border-radius: 12px; width: 100%; max-width: 520px; padding: 24px; max-height: 90vh; overflow-y: auto; }
+    .modal-box { background-color: #0a1120; border: 1px solid #2563eb; border-radius: 12px; width: 100%; max-width: 640px; padding: 24px; max-height: 90vh; overflow-y: auto; }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .modal-header h2 { color: #3b82f6; font-size: 18px; }
     .close-modal { background: none; border: none; color: #94a3b8; font-size: 22px; cursor: pointer; }
-    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+    .modal-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+    .modal-actions-right { display: flex; gap: 10px; align-items: center; }
+
+    .editor-area {
+      min-height: 170px;
+      max-height: 280px;
+      overflow-y: auto;
+      padding: 12px 14px;
+      background-color: #05080f;
+      border: 1px solid #1e3a8a;
+      border-radius: 8px 8px 0 0;
+      color: #ffffff;
+      font-size: 15px;
+      line-height: 1.55;
+      outline: none;
+      word-break: break-word;
+    }
+    .editor-area:focus { border-color: #3b82f6; }
+    .editor-area:empty::before {
+      content: attr(data-placeholder);
+      color: #64748b;
+      pointer-events: none;
+    }
+    .editor-area img { max-width: 100%; border-radius: 6px; margin: 6px 0; }
+    .editor-area img.firma-dibujo { height: 90px; max-height: 360px; max-width: 100%; width: auto; background: rgba(255,255,255,0.04); padding: 4px; cursor: pointer; }
+    .sig-resize-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 8px 10px;
+      background-color: #05080f;
+      border: 1px solid #2563eb;
+      border-radius: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: #93c5fd;
+    }
+    .editor-area a { color: #60a5fa; text-decoration: underline; }
+
+    .format-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 10px;
+      background-color: #0d1629;
+      border: 1px solid #1e3a8a;
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+    }
+    .fmt-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #cbd5e1;
+      border-radius: 5px;
+      padding: 5px 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+    }
+    .fmt-btn:hover { background-color: #172554; color: #93c5fd; border-color: #2563eb; }
+    .fmt-select {
+      width: auto;
+      padding: 4px 8px;
+      font-size: 12px;
+      border-radius: 5px;
+      background-color: #05080f;
+      color: #e2e8f0;
+      border: 1px solid #1e3a8a;
+    }
+    .fmt-sep { width: 1px; height: 18px; background-color: #1e3a8a; margin: 0 4px; }
+    .fmt-color-input {
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .compose-bottom-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 8px 10px;
+      background-color: #080d19;
+      border: 1px solid #1e3a8a;
+      border-radius: 8px;
+    }
+    .compose-send-split { display: inline-flex; align-items: stretch; border-radius: 999px; overflow: hidden; background-color: #2563eb; }
+    .compose-send-main { background: #2563eb; color: #ffffff; border: none; padding: 9px 18px; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .compose-send-main:hover { background: #1d4ed8; }
+    .compose-send-arrow { background: #1d4ed8; color: #ffffff; border: none; border-left: 1px solid rgba(255,255,255,0.25); padding: 0 9px; font-size: 12px; cursor: pointer; }
+    .compose-tool-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #cbd5e1;
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 14px;
+      cursor: pointer;
+      position: relative;
+    }
+    .compose-tool-btn:hover { background-color: #172554; color: #93c5fd; border-color: #2563eb; }
+    .compose-tool-btn.active-tool { background-color: #172554; color: #60a5fa; border-color: #3b82f6; }
+    .compose-dot-badge {
+      position: relative;
+    }
+    .compose-dot-badge::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #3b82f6;
+    }
+    .compose-attachments {
+      margin-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .attach-chip {
+      background-color: #111c35;
+      border: 1px solid #2563eb;
+      color: #93c5fd;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .attach-chip button {
+      background: none;
+      border: none;
+      color: #f87171;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1;
+    }
+    .emoji-popover {
+      display: none;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 10px;
+      background-color: #05080f;
+      border: 1px solid #2563eb;
+      border-radius: 8px;
+    }
+    .emoji-popover button {
+      background: transparent;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      padding: 3px;
+      border-radius: 4px;
+    }
+    .emoji-popover button:hover { background-color: #172554; }
+    .compose-extra-note {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #93c5fd;
+    }
 
     .settings-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; background-color: #05080f; padding: 6px; border-radius: 8px; border: 1px solid #111c35; }
     .settings-tab-btn { flex: 1 1 30%; padding: 8px; border: none; border-radius: 6px; background: transparent; color: #94a3b8; font-size: 12px; font-weight: 600; cursor: pointer; }
@@ -190,6 +387,62 @@
     .admin-view h2 { color: #3b82f6; font-size: 22px; text-align: center; }
     .btn-danger { background-color: #dc2626; color: #ffffff; border: none; padding: 11px 36px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; }
     .btn-danger:hover { background-color: #b91c1c; }
+
+    .sig-choice-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 8px 10px;
+      background-color: #05080f;
+      border: 1px solid #2563eb;
+      border-radius: 8px;
+      flex-wrap: wrap;
+    }
+    .sig-choice-btn {
+      background-color: #0d1629;
+      border: 1px solid #1e3a8a;
+      color: #e2e8f0;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sig-choice-btn:hover { background-color: #172554; border-color: #3b82f6; color: #93c5fd; }
+    .sig-pad-box {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      background-color: #05080f;
+      border: 1px solid #2563eb;
+      border-radius: 8px;
+    }
+    .sig-pad-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: #93c5fd;
+      font-weight: 600;
+    }
+    .sig-canvas {
+      width: 240px;
+      height: 110px;
+      background-color: #0a1120;
+      border: 1px solid #3b82f6;
+      border-radius: 6px;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    .sig-pad-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
   </style>
 </head>
 <body>
@@ -341,12 +594,105 @@
         </div>
         <div class="form-group">
           <label>Mensaje</label>
-          <textarea id="sendBody" rows="6" required></textarea>
+          <div id="sendBodyEditor" class="editor-area" contenteditable="true" data-placeholder="Escribe tu mensaje aquí..."></div>
+          <div class="format-toolbar">
+            <button type="button" class="fmt-btn" title="Deshacer" onclick="fmtCmd('undo')">↶</button>
+            <button type="button" class="fmt-btn" title="Rehacer" onclick="fmtCmd('redo')">↷</button>
+            <span class="fmt-sep"></span>
+            <select class="fmt-select" title="Fuente" onchange="fmtFontName(this.value)">
+              <option value="Sans Serif" selected>Sans Serif</option>
+              <option value="Serif">Serif</option>
+              <option value="Monospace">Monospace</option>
+              <option value="Arial">Arial</option>
+              <option value="Georgia">Georgia</option>
+            </select>
+            <span class="fmt-sep"></span>
+            <select class="fmt-select" title="Tamaño de texto" onchange="fmtFontSize(this.value)">
+              <option value="2">Pequeño</option>
+              <option value="3" selected>Normal</option>
+              <option value="5">Grande</option>
+              <option value="6">Enorme</option>
+            </select>
+            <span class="fmt-sep"></span>
+            <button type="button" class="fmt-btn" title="Negrita" onclick="fmtCmd('bold')"><b>B</b></button>
+            <button type="button" class="fmt-btn" title="Cursiva" onclick="fmtCmd('italic')"><i>I</i></button>
+            <button type="button" class="fmt-btn" title="Subrayado" onclick="fmtCmd('underline')"><u>U</u></button>
+            <button type="button" class="fmt-btn" title="Color de texto" onclick="document.getElementById('fmtColorPicker').click()">A ▾</button>
+            <input type="color" id="fmtColorPicker" class="fmt-color-input" value="#ffffff" title="Elegir color" onchange="fmtCmd('foreColor', this.value)">
+            <span class="fmt-sep"></span>
+            <button type="button" class="fmt-btn" title="Alinear" onclick="ciclarAlineacion()">≡ ▾</button>
+            <button type="button" class="fmt-btn" title="Lista numerada" onclick="fmtCmd('insertOrderedList')">1.</button>
+            <button type="button" class="fmt-btn" title="Lista con viñetas" onclick="fmtCmd('insertUnorderedList')">•</button>
+            <button type="button" class="fmt-btn" title="Reducir sangría" onclick="fmtCmd('outdent')">⇤</button>
+            <button type="button" class="fmt-btn" title="Aumentar sangría" onclick="fmtCmd('indent')">⇥</button>
+            <button type="button" class="fmt-btn" title="Quitar formato" onclick="limpiarFormatoEditor()">T⨯</button>
+          </div>
         </div>
+
+        <div class="compose-attachments" id="composeAttachments"></div>
+        <div class="emoji-popover" id="emojiPopover">
+          <button type="button" onclick="insertarEmoji('😀')">😀</button>
+          <button type="button" onclick="insertarEmoji('😂')">😂</button>
+          <button type="button" onclick="insertarEmoji('😍')">😍</button>
+          <button type="button" onclick="insertarEmoji('🔥')">🔥</button>
+          <button type="button" onclick="insertarEmoji('👍')">👍</button>
+          <button type="button" onclick="insertarEmoji('🎉')">🎉</button>
+          <button type="button" onclick="insertarEmoji('❤️')">❤️</button>
+          <button type="button" onclick="insertarEmoji('😎')">😎</button>
+          <button type="button" onclick="insertarEmoji('🙏')">🙏</button>
+          <button type="button" onclick="insertarEmoji('✨')">✨</button>
+        </div>
+        <div class="sig-choice-bar" id="sigChoiceBar">
+          <button type="button" class="sig-choice-btn" onclick="seleccionarFirmaTexto()">Firma de texto</button>
+          <button type="button" class="sig-choice-btn" onclick="seleccionarFirmaLapiz()">Firma de lápiz</button>
+        </div>
+        <div class="sig-pad-box" id="sigPadBox">
+          <div class="sig-pad-header">
+            <span>Dibuja tu firma aquí</span>
+            <button type="button" class="close-modal" style="font-size:18px;line-height:1;" onclick="ocultarCubitoFirma()">&times;</button>
+          </div>
+          <canvas id="sigCanvas" width="240" height="110" class="sig-canvas"></canvas>
+          <div class="sig-pad-actions">
+            <button type="button" class="btn-small" onclick="limpiarCubitoFirma()">Limpiar</button>
+            <button type="button" class="btn-compose" onclick="insertarFirmaLapizEnEditor()">Insertar firma</button>
+          </div>
+        </div>
+        <div class="sig-resize-bar" id="sigResizeBar">
+          <span>Tamaño de firma:</span>
+          <button type="button" class="sig-choice-btn" onclick="cambiarTamanoFirma(-25)">−</button>
+          <button type="button" class="sig-choice-btn" onclick="cambiarTamanoFirma(25)">+</button>
+          <button type="button" class="sig-choice-btn" onclick="establecerTamanoFirma(90)">Normal</button>
+          <button type="button" class="sig-choice-btn" onclick="establecerTamanoFirma(150)">Grande</button>
+          <button type="button" class="sig-choice-btn" onclick="establecerTamanoFirma(220)">Muy grande</button>
+        </div>
+        <div class="compose-extra-note" id="composeExtraNote"></div>
+
+        <input type="file" id="attachFileInput" multiple style="display:none;" onchange="manejarArchivosAdjuntos(event)">
+        <input type="file" id="attachImgInput" accept="image/*" style="display:none;" onchange="manejarImagenAdjunta(event)">
+
+        <div class="compose-bottom-bar">
+          <div class="compose-send-split">
+            <button type="submit" class="compose-send-main" id="sendBtn">Enviar</button>
+            <button type="button" class="compose-send-arrow" title="Programar envío" onclick="alternarNotaProgramar()">▾</button>
+          </div>
+          <button type="button" class="compose-tool-btn active-tool" id="btnFormatoToggle" title="Formato de texto" onclick="alternarBarraFormato()">Aa</button>
+          <button type="button" class="compose-tool-btn" title="Adjuntar archivos" onclick="document.getElementById('attachFileInput').click()">📎</button>
+          <button type="button" class="compose-tool-btn" title="Insertar enlace" onclick="insertarEnlaceEditor()">🔗</button>
+          <button type="button" class="compose-tool-btn" title="Insertar emoji" onclick="alternarEmojis()">☺</button>
+          <button type="button" class="compose-tool-btn" title="Insertar enlace de Google Drive" onclick="insertarDriveEnlace()">△</button>
+          <button type="button" class="compose-tool-btn" title="Insertar imagen" onclick="document.getElementById('attachImgInput').click()">🖼</button>
+          <button type="button" class="compose-tool-btn" id="btnConfidencial" title="Modo confidencial" onclick="alternarConfidencial()">🔒</button>
+          <button type="button" class="compose-tool-btn" id="btnFirma" title="Insertar firma" onclick="alternarSelectorFirma()">✎</button>
+          <button type="button" class="compose-tool-btn compose-dot-badge" title="Más opciones" onclick="alternarMasOpciones()">⋮</button>
+          <button type="button" class="compose-tool-btn" style="margin-left:auto;" title="Descartar borrador" onclick="descartarBorrador()">🗑</button>
+        </div>
+
         <div class="status-text" id="sendStatus"></div>
         <div class="modal-actions">
-          <button type="button" class="btn-small" onclick="cerrarModal('composeModal')">Cancelar</button>
-          <button type="submit" class="btn-compose" id="sendBtn">Enviar</button>
+          <div></div>
+          <div class="modal-actions-right">
+            <button type="button" class="btn-small" onclick="cerrarModal('composeModal')">Cancelar</button>
+          </div>
         </div>
       </form>
     </div>
@@ -391,6 +737,7 @@
         <button type="button" class="settings-tab-btn" id="sTabLink" onclick="cambiarSeccionAjustes('link')">Vincular correo</button>
         <button type="button" class="settings-tab-btn" id="sTabCodes" onclick="cambiarSeccionAjustes('codes')">Codigos</button>
         <button type="button" class="settings-tab-btn" id="sTabAdmin" style="display:none;" onclick="cambiarSeccionAjustes('admin')">Administracion</button>
+        <button type="button" class="settings-tab-btn" id="sTabDelete" onclick="cambiarSeccionAjustes('delete')">Eliminar cuenta</button>
         <button type="button" class="settings-tab-btn" id="sTabSession" onclick="cambiarSeccionAjustes('session')">Cerrar sesión</button>
       </div>
 
@@ -471,6 +818,20 @@
         <button type="button" class="btn-primary" onclick="abrirAdministracionUsuarios()">Abrir</button>
       </div>
 
+      <div class="settings-section" id="secDelete">
+        <h3>Eliminar cuenta</h3>
+        <form onsubmit="eliminarCuenta(event)">
+          <div class="form-group">
+            <label>Contraseña</label>
+            <div class="pass-wrap">
+              <input type="password" id="deleteAccountPassInput" required>
+              <button type="button" class="eye-btn" onclick="togglePass('deleteAccountPassInput', this)">👁</button>
+            </div>
+          </div>
+          <button type="submit" class="btn-danger" style="width:100%;">Eliminar cuenta</button>
+        </form>
+      </div>
+
       <div class="settings-section" id="secSession">
         <h3>Cerrar sesión</h3>
         <button type="button" class="btn-primary" onclick="cerrarSesion()">Cerrar sesión</button>
@@ -513,6 +874,11 @@
     let perfilActual = null;
     let correosServidor = [];
     let tokenSesion = localStorage.getItem("permail_token") || "";
+
+    let archivosAdjuntos = [];
+    let modoConfidencial = false;
+    let indiceAlineacion = 0;
+    const comandosAlineacion = ["justifyLeft", "justifyCenter", "justifyRight"];
 
     async function api(accion, datos = {}) {
       if (!API_URL.startsWith("https://")) throw new Error("Falta poner la URL del servidor (API_URL).");
@@ -588,17 +954,81 @@
       return new TextDecoder("utf-8", { fatal: false }).decode(bytes);
     }
 
+    function sanitizarHtmlCorreo(htmlCrudo) {
+      if (!htmlCrudo) return "";
+      const sinBloques = String(htmlCrudo)
+        .replace(/<style[\s\S]*?<\/style>/gi, "")
+        .replace(/<script[\s\S]*?<\/script>/gi, "")
+        .replace(/<iframe[\s\S]*?<\/iframe>/gi, "")
+        .replace(/<object[\s\S]*?<\/object>/gi, "")
+        .replace(/<embed[^>]*>/gi, "");
+
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(sinBloques, "text/html");
+      const permitidas = new Set([
+        "DIV", "P", "SPAN", "BR", "HR", "B", "STRONG", "I", "EM", "U", "S",
+        "A", "IMG", "TABLE", "THEAD", "TBODY", "TR", "TD", "TH",
+        "UL", "OL", "LI", "H1", "H2", "H3", "H4", "BLOCKQUOTE", "SMALL"
+      ]);
+
+      function limpiarNodo(nodo) {
+        Array.from(nodo.childNodes).forEach(hijo => {
+          if (hijo.nodeType === Node.ELEMENT_NODE) {
+            if (!permitidas.has(hijo.tagName)) {
+              const textoInterno = document.createTextNode(hijo.textContent || "");
+              nodo.replaceChild(textoInterno, hijo);
+              return;
+            }
+            Array.from(hijo.attributes).forEach(attr => {
+              const nombre = attr.name.toLowerCase();
+              const val = String(attr.value || "").trim();
+              if (nombre.startsWith("on")) {
+                hijo.removeAttribute(attr.name);
+              } else if (hijo.tagName === "A" && nombre === "href") {
+                if (!/^https?:\/\//i.test(val)) {
+                  hijo.removeAttribute("href");
+                } else {
+                  hijo.setAttribute("target", "_blank");
+                  hijo.setAttribute("rel", "noopener noreferrer");
+                }
+              } else if (hijo.tagName === "IMG" && nombre === "src") {
+                if (!/^(https?:\/\/|data:image\/[a-zA-Z0-9+.-]+;base64,)/i.test(val)) {
+                  hijo.remove();
+                }
+              } else if (!["style", "href", "src", "alt", "width", "height", "colspan", "rowspan"].includes(nombre)) {
+                hijo.removeAttribute(attr.name);
+              }
+            });
+            limpiarNodo(hijo);
+          }
+        });
+      }
+
+      limpiarNodo(doc.body);
+      return doc.body.innerHTML.trim();
+    }
+
     function extraerCuerpoGmail(payload) {
       let textoPlano = "";
       let textoHtml = "";
+      const cidMap = {};
 
       function recorrer(parte) {
         if (!parte) return;
         const mime = (parte.mimeType || "").toLowerCase();
+        const headers = parte.headers || [];
+        const cidHdr = headers.find(h => String(h.name || "").toLowerCase() === "content-id")?.value || "";
+        const cidLimpio = cidHdr.replace(/^<|>$/g, "").trim();
+
         if (parte.body && parte.body.data) {
           const dec = decodificarBase64Url(parte.body.data);
           if (mime === "text/plain" && !textoPlano) textoPlano = dec;
           if (mime === "text/html" && !textoHtml) textoHtml = dec;
+          if (cidLimpio && mime.startsWith("image/")) {
+            const b64 = parte.body.data.replace(/-/g, "+").replace(/_/g, "/");
+            const pad = b64.length % 4;
+            cidMap["cid:" + cidLimpio] = `data:${mime};base64,${pad ? b64 + "=".repeat(4 - pad) : b64}`;
+          }
         }
         if (Array.isArray(parte.parts)) {
           parte.parts.forEach(recorrer);
@@ -607,6 +1037,13 @@
 
       recorrer(payload);
 
+      if (textoHtml) {
+        Object.keys(cidMap).forEach(cidKey => {
+          const escapedKey = cidKey.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          textoHtml = textoHtml.replace(new RegExp(escapedKey, "gi"), cidMap[cidKey]);
+        });
+      }
+
       const enlacesHtml = textoHtml
         ? [...new Set(
             [...textoHtml.matchAll(/href\s*=\s*["'](https?:\/\/[^"'\s<>]+)["']/gi)].map(m =>
@@ -614,6 +1051,8 @@
             )
           )]
         : [];
+
+      const htmlSanitizado = sanitizarHtmlCorreo(textoHtml);
 
       const textoDesdeHtml = textoHtml
         ? limpiarTextoCorreo(
@@ -626,7 +1065,7 @@
           )
         : "";
 
-      const cuerpoFinal = limpiarTextoCorreo(textoPlano) || textoDesdeHtml;
+      const cuerpoFinal = htmlSanitizado || limpiarTextoCorreo(textoPlano) || textoDesdeHtml;
       const enlacesTexto = extraerEnlacesDeTexto((textoPlano || "") + " " + textoDesdeHtml);
       const enlaces = [...new Set([...enlacesHtml, ...enlacesTexto])];
 
@@ -737,7 +1176,7 @@
             const getHeader = (name) => (msg.payload?.headers || []).find((h) => h.name.toLowerCase() === name.toLowerCase())?.value || "";
             const { cuerpoFinal, enlaces } = extraerCuerpoGmail(msg.payload);
             const snippetLimpio = limpiarTextoCorreo(msg.snippet);
-            const textoFinal = cuerpoFinal || snippetLimpio || "(Sin contenido)";
+            const textoFinal = cuerpoFinal || esc(snippetLimpio) || "(Sin contenido)";
             const enlacesFinales = enlaces.length ? enlaces : extraerEnlacesDeTexto(snippetLimpio);
 
             return {
@@ -890,7 +1329,9 @@
       document.getElementById("profileMenu").style.display = "none";
       document.getElementById("settingsModal").style.display = "none";
       document.getElementById("confirmLinkModal").style.display = "none";
-      document.getElementById("composeModal").style.display = "none";
+      document.getElementById("sigChoiceBar").style.display = "none";
+        ocultarCubitoFirma();
+        document.getElementById("composeModal").style.display = "none";
       document.getElementById("appScreen").style.display = "none";
       document.getElementById("authScreen").style.display = "flex";
       document.getElementById("inboxList").innerHTML = "";
@@ -926,6 +1367,7 @@
       document.getElementById("newPassInput1").value = "";
       document.getElementById("newPassInput2").value = "";
       document.getElementById("adminCodeInput").value = "";
+      document.getElementById("deleteAccountPassInput").value = "";
       refrescarEstadoVinculacionAjustes();
       document.getElementById("settingsStatus").textContent = "";
       cambiarSeccionAjustes("password", false);
@@ -946,6 +1388,7 @@
         link: "sTabLink",
         codes: "sTabCodes",
         admin: "sTabAdmin",
+        delete: "sTabDelete",
         session: "sTabSession"
       };
       const mapaSecs = {
@@ -955,6 +1398,7 @@
         link: "secLink",
         codes: "secCodes",
         admin: "secAdmin",
+        delete: "secDelete",
         session: "secSession"
       };
 
@@ -982,6 +1426,28 @@
       } catch (err) {
         mostrarEstadoAjustes(err.message, true);
         return false;
+      }
+    }
+
+    async function eliminarCuenta(e) {
+      e.preventDefault();
+      const password = document.getElementById("deleteAccountPassInput").value;
+      if (!password) return;
+      mostrarEstadoAjustes("Eliminando cuenta...");
+      try {
+        await api("eliminarCuenta", { password });
+        const cuentaBorrada = usuarioActual;
+        ["permail_gmail_db", "permail_gmail_inbox"].forEach(clave => {
+          const db = leerLocal(clave);
+          if (cuentaBorrada && db[cuentaBorrada]) {
+            delete db[cuentaBorrada];
+            guardarLocal(clave, db);
+          }
+        });
+        limpiarSesion();
+        mostrarEstado("Cuenta eliminada.");
+      } catch (err) {
+        mostrarEstadoAjustes(err.message, true);
       }
     }
 
@@ -1130,6 +1596,35 @@
       return `<div class="mail-links-bar">${botones}</div>`;
     }
 
+    function esHtmlCorreo(cuerpo) {
+      return /<(p|div|br|table|img|a|ul|ol|li|h[1-6]|span|strong|b|i|u|blockquote)[\s>/]/i.test(String(cuerpo || ""));
+    }
+
+    function formatearCuerpoHtml(cuerpo) {
+      const texto = String(cuerpo || "");
+      if (esHtmlCorreo(texto)) {
+        return sanitizarHtmlCorreo(texto);
+      }
+      const imgRegex = /<img\s+[^>]*src=["'](data:image\/[a-zA-Z0-9+.-]+;base64,[A-Za-z0-9+/=]+|https?:\/\/[^"'\s<>]+)["'][^>]*>/gi;
+      let ultimoIdx = 0;
+      let html = "";
+      let match;
+      while ((match = imgRegex.exec(texto)) !== null) {
+        const antes = limpiarTextoCorreo(texto.slice(ultimoIdx, match.index));
+        if (antes) html += esc(antes);
+        const srcImg = match[1];
+        const esFirma = /firma/i.test(match[0]);
+        const hMatch = match[0].match(/height\s*[:=]\s*["']?(\d{2,3})px/i);
+        const altura = hMatch ? Math.min(360, Math.max(40, parseInt(hMatch[1], 10))) : 90;
+        const styleAttr = esFirma ? ` style="height:${altura}px;"` : "";
+        html += `<img src="${esc(srcImg)}" alt="${esFirma ? "Firma" : "Imagen"}" class="${esFirma ? "firma-dibujo" : ""}"${styleAttr}>`;
+        ultimoIdx = imgRegex.lastIndex;
+      }
+      const resto = limpiarTextoCorreo(texto.slice(ultimoIdx));
+      if (resto) html += esc(resto);
+      return html || esc(limpiarTextoCorreo(texto));
+    }
+
     function renderDetalleCorreo(correo) {
       const nombreCuenta = obtenerNombreRemitente(correo.remitente);
       const remitenteVisible = formatearEmailPermail(correo.remitente);
@@ -1158,7 +1653,7 @@
         `;
       }
 
-      const cuerpoLimpio = limpiarTextoCorreo(correo.cuerpo);
+      const esHtml = esHtmlCorreo(correo.cuerpo);
       const botonesEnlacesHtml = construirBotonesEnlaces(correo);
 
       document.getElementById("mailView").innerHTML = `
@@ -1170,10 +1665,266 @@
           <div class="view-actions">${botonesHtml}</div>
         </div>
         <div class="view-meta">${metaTexto}</div>
-        <div class="view-body">${esc(cuerpoLimpio)}</div>
+        <div class="view-body ${esHtml ? "" : "plain-text"}">${formatearCuerpoHtml(correo.cuerpo)}</div>
         ${botonesEnlacesHtml}
         ${bloqueVincularHtml}
       `;
+    }
+
+    function fmtCmd(cmd, valor = null) {
+      const editor = document.getElementById("sendBodyEditor");
+      editor.focus();
+      document.execCommand(cmd, false, valor);
+    }
+    function fmtFontName(fuente) {
+      fmtCmd("fontName", fuente);
+    }
+    function fmtFontSize(tam) {
+      fmtCmd("fontSize", tam);
+    }
+    function ciclarAlineacion() {
+      indiceAlineacion = (indiceAlineacion + 1) % comandosAlineacion.length;
+      fmtCmd(comandosAlineacion[indiceAlineacion]);
+    }
+    function limpiarFormatoEditor() {
+      fmtCmd("removeFormat");
+      fmtCmd("unlink");
+    }
+    function alternarBarraFormato() {
+      const bar = document.querySelector(".format-toolbar");
+      const btn = document.getElementById("btnFormatoToggle");
+      const visible = bar.style.display !== "none";
+      bar.style.display = visible ? "none" : "flex";
+      btn.classList.toggle("active-tool", !visible);
+    }
+    function alternarEmojis() {
+      const pop = document.getElementById("emojiPopover");
+      pop.style.display = pop.style.display === "flex" ? "none" : "flex";
+    }
+    function insertarEmoji(emoji) {
+      const editor = document.getElementById("sendBodyEditor");
+      editor.focus();
+      document.execCommand("insertText", false, emoji);
+      document.getElementById("emojiPopover").style.display = "none";
+      document.getElementById("sigChoiceBar").style.display = "none";
+      document.getElementById("sigResizeBar").style.display = "none";
+      ocultarCubitoFirma();
+    }
+    function insertarEnlaceEditor() {
+      const url = prompt("Introduce la URL (https://...):");
+      if (!url) return;
+      const limpia = url.trim();
+      if (!/^https?:\/\//i.test(limpia)) return;
+      fmtCmd("createLink", limpia);
+    }
+    function insertarDriveEnlace() {
+      const url = prompt("Pega el enlace de Google Drive:");
+      if (!url) return;
+      const limpia = url.trim();
+      fmtCmd("insertHTML", `<a href="${esc(limpia)}" target="_blank" rel="noopener noreferrer">Drive: ${esc(limpia)}</a>`);
+    }
+    function manejarArchivosAdjuntos(e) {
+      const files = Array.from(e.target.files || []);
+      files.forEach(f => archivosAdjuntos.push(f.name));
+      e.target.value = "";
+      renderizarAdjuntos();
+    }
+    function manejarImagenAdjunta(e) {
+      const file = (e.target.files || [])[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const editor = document.getElementById("sendBodyEditor");
+        editor.focus();
+        document.execCommand("insertHTML", false, `<img src="${reader.result}" alt="${esc(file.name)}">`);
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    }
+    function quitarAdjunto(idx) {
+      archivosAdjuntos.splice(idx, 1);
+      renderizarAdjuntos();
+    }
+    function renderizarAdjuntos() {
+      const box = document.getElementById("composeAttachments");
+      box.innerHTML = archivosAdjuntos.map((nombre, i) => `
+        <span class="attach-chip">${esc(nombre)} <button type="button" onclick="quitarAdjunto(${i})">&times;</button></span>
+      `).join("");
+    }
+    function alternarConfidencial() {
+      modoConfidencial = !modoConfidencial;
+      document.getElementById("btnConfidencial").classList.toggle("active-tool", modoConfidencial);
+      document.getElementById("composeExtraNote").textContent = modoConfidencial
+        ? "Modo confidencial activado para este mensaje."
+        : "";
+    }
+    let dibujandoFirma = false;
+    let ultimoPuntoFirma = null;
+
+    function inicializarCubitoFirma() {
+      const canvas = document.getElementById("sigCanvas");
+      if (!canvas || canvas.dataset.init === "1") return;
+      canvas.dataset.init = "1";
+      const ctx = canvas.getContext("2d");
+      ctx.strokeStyle = "#60a5fa";
+      ctx.lineWidth = 2.5;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      function puntoRelativo(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        const x = ((clientX - rect.left) / rect.width) * canvas.width;
+        const y = ((clientY - rect.top) / rect.height) * canvas.height;
+        return { x, y };
+      }
+
+      function empezar(e) {
+        e.preventDefault();
+        dibujandoFirma = true;
+        ultimoPuntoFirma = puntoRelativo(e);
+      }
+
+      function mover(e) {
+        if (!dibujandoFirma) return;
+        e.preventDefault();
+        const actual = puntoRelativo(e);
+        ctx.beginPath();
+        ctx.moveTo(ultimoPuntoFirma.x, ultimoPuntoFirma.y);
+        ctx.lineTo(actual.x, actual.y);
+        ctx.stroke();
+        ultimoPuntoFirma = actual;
+      }
+
+      function terminar() {
+        dibujandoFirma = false;
+        ultimoPuntoFirma = null;
+      }
+
+      canvas.addEventListener("mousedown", empezar);
+      canvas.addEventListener("mousemove", mover);
+      window.addEventListener("mouseup", terminar);
+      canvas.addEventListener("touchstart", empezar, { passive: false });
+      canvas.addEventListener("touchmove", mover, { passive: false });
+      window.addEventListener("touchend", terminar);
+    }
+
+    function limpiarCubitoFirma() {
+      const canvas = document.getElementById("sigCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function ocultarCubitoFirma() {
+      document.getElementById("sigPadBox").style.display = "none";
+      document.getElementById("btnFirma").classList.remove("active-tool");
+    }
+
+    function alternarSelectorFirma() {
+      inicializarCubitoFirma();
+      const bar = document.getElementById("sigChoiceBar");
+      const pad = document.getElementById("sigPadBox");
+      if (pad.style.display === "block") {
+        ocultarCubitoFirma();
+        return;
+      }
+      const abrir = bar.style.display !== "flex";
+      bar.style.display = abrir ? "flex" : "none";
+      document.getElementById("btnFirma").classList.toggle("active-tool", abrir);
+    }
+
+    function actualizarBarraTamanoFirma() {
+      const editor = document.getElementById("sendBodyEditor");
+      const bar = document.getElementById("sigResizeBar");
+      if (!editor || !bar) return;
+      const tieneFirma = Boolean(editor.querySelector("img.firma-dibujo, .firma-texto-bloque"));
+      bar.style.display = tieneFirma ? "flex" : "none";
+    }
+
+    function cambiarTamanoFirma(delta) {
+      const editor = document.getElementById("sendBodyEditor");
+      if (!editor) return;
+      const imgs = editor.querySelectorAll("img.firma-dibujo");
+      imgs.forEach(img => {
+        const actual = parseFloat(img.style.height) || img.getBoundingClientRect().height || 90;
+        const nueva = Math.min(360, Math.max(45, actual + delta));
+        img.style.height = nueva + "px";
+      });
+      const textos = editor.querySelectorAll(".firma-texto-bloque");
+      textos.forEach(el => {
+        const actual = parseFloat(el.style.fontSize) || 15;
+        const nueva = Math.min(42, Math.max(12, actual + Math.round(delta / 6)));
+        el.style.fontSize = nueva + "px";
+      });
+      actualizarBarraTamanoFirma();
+    }
+
+    function establecerTamanoFirma(alturaPx) {
+      const editor = document.getElementById("sendBodyEditor");
+      if (!editor) return;
+      const imgs = editor.querySelectorAll("img.firma-dibujo");
+      imgs.forEach(img => {
+        img.style.height = alturaPx + "px";
+      });
+      const mapaTexto = { 90: 15, 150: 22, 220: 30 };
+      const textos = editor.querySelectorAll(".firma-texto-bloque");
+      textos.forEach(el => {
+        el.style.fontSize = (mapaTexto[alturaPx] || 15) + "px";
+      });
+      actualizarBarraTamanoFirma();
+    }
+
+    function seleccionarFirmaTexto() {
+      document.getElementById("sigChoiceBar").style.display = "none";
+      document.getElementById("sigPadBox").style.display = "none";
+      document.getElementById("btnFirma").classList.remove("active-tool");
+      const nombre = perfilActual?.nombre || capitalizarPrimera((usuarioActual || "").split("@")[0]);
+      const editor = document.getElementById("sendBodyEditor");
+      editor.focus();
+      document.execCommand("insertHTML", false, `<br><br><span class="firma-texto-bloque" style="font-size:15px;">--<br>${esc(nombre)}</span>`);
+      actualizarBarraTamanoFirma();
+    }
+
+    function seleccionarFirmaLapiz() {
+      document.getElementById("sigChoiceBar").style.display = "none";
+      inicializarCubitoFirma();
+      limpiarCubitoFirma();
+      document.getElementById("sigPadBox").style.display = "block";
+      document.getElementById("btnFirma").classList.add("active-tool");
+    }
+
+    function insertarFirmaLapizEnEditor() {
+      const canvas = document.getElementById("sigCanvas");
+      if (!canvas) return;
+      const dataUrl = canvas.toDataURL("image/png");
+      const editor = document.getElementById("sendBodyEditor");
+      editor.focus();
+      document.execCommand("insertHTML", false, `<br><img src="${dataUrl}" alt="Firma" class="firma-dibujo" style="height:90px;"><br>`);
+      ocultarCubitoFirma();
+      actualizarBarraTamanoFirma();
+    }
+    function alternarNotaProgramar() {
+      const nota = document.getElementById("composeExtraNote");
+      nota.textContent = "Envío inmediato listo (pulsa Enviar para mandar el mensaje).";
+    }
+    function alternarMasOpciones() {
+      const nota = document.getElementById("composeExtraNote");
+      nota.textContent = "Opciones extra: formato enriquecido, enlaces, emojis, imágenes, adjuntos y firma activos.";
+    }
+    function descartarBorrador() {
+      document.getElementById("sendTo").value = "";
+      document.getElementById("sendSubject").value = "";
+      document.getElementById("sendBodyEditor").innerHTML = "";
+      document.getElementById("sendStatus").textContent = "";
+      document.getElementById("composeExtraNote").textContent = "";
+      archivosAdjuntos = [];
+      modoConfidencial = false;
+      document.getElementById("btnConfidencial").classList.remove("active-tool");
+      renderizarAdjuntos();
+      document.getElementById("sigResizeBar").style.display = "none";
+      document.getElementById("composeModal").style.display = "none";
     }
 
     async function cambiarCorreoGuardado(idCorreo, accion, destino) {
@@ -1201,8 +1952,16 @@
       await esperar();
       document.getElementById("sendTo").value = "";
       document.getElementById("sendSubject").value = "";
-      document.getElementById("sendBody").value = "";
+      document.getElementById("sendBodyEditor").innerHTML = "";
       document.getElementById("sendStatus").textContent = "";
+      document.getElementById("composeExtraNote").textContent = "";
+      document.getElementById("emojiPopover").style.display = "none";
+      document.getElementById("sigChoiceBar").style.display = "none";
+      ocultarCubitoFirma();
+      archivosAdjuntos = [];
+      modoConfidencial = false;
+      document.getElementById("btnConfidencial").classList.remove("active-tool");
+      renderizarAdjuntos();
       document.getElementById("composeModal").style.display = "flex";
     }
 
@@ -1215,7 +1974,27 @@
       e.preventDefault();
       const para = normalizarEmail(document.getElementById("sendTo").value);
       const asunto = document.getElementById("sendSubject").value.trim() || "(Sin asunto)";
-      const cuerpo = document.getElementById("sendBody").value;
+      const editor = document.getElementById("sendBodyEditor");
+      const imgsHtml = Array.from(editor.querySelectorAll("img"))
+        .filter(img => img.src && (img.src.startsWith("data:image/") || /^https?:\/\//i.test(img.src)))
+        .map(img => {
+          const esFirma = img.classList.contains("firma-dibujo") || /firma/i.test(img.alt || "");
+          const altura = esFirma ? Math.round(parseFloat(img.style.height) || img.getBoundingClientRect().height || 90) : 0;
+          const styleAttr = esFirma ? ` style="height:${Math.min(360, Math.max(40, altura))}px;"` : "";
+          return `<img src="${img.src}" alt="${esFirma ? "Firma" : "Imagen"}"${esFirma ? ' class="firma-dibujo"' : ""}${styleAttr}>`;
+        })
+        .join("\n");
+      const textoPlano = (editor.innerText || "").trim();
+      let cuerpo = textoPlano;
+      if (imgsHtml) {
+        cuerpo = (cuerpo ? cuerpo + "\n\n" : "") + imgsHtml;
+      }
+      if (archivosAdjuntos.length) {
+        cuerpo += (cuerpo ? "\n\n" : "") + "Adjuntos: " + archivosAdjuntos.join(", ");
+      }
+      if (!cuerpo) {
+        cuerpo = "(Sin mensaje)";
+      }
       const sendStatus = document.getElementById("sendStatus");
       const sendBtn = document.getElementById("sendBtn");
 
