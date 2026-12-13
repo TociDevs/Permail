@@ -151,16 +151,19 @@
     .mail-item { padding: 16px 20px; border-bottom: 1px solid #111c35; cursor: pointer; transition: background 0.15s; }
     .mail-item:hover { background-color: #0f1b33; }
     .mail-item.active { background-color: #172554; border-left: 4px solid #3b82f6; }
-    .mail-sender { font-weight: bold; color: #93c5fd; font-size: 14px; margin-bottom: 4px; }
-    .mail-subject { color: #ffffff; font-size: calc(14px + 0.5rem); font-weight: 600; margin-bottom: 4px; }
-    .mail-preview { color: #64748b; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mail-sender { font-weight: 700; color: #ffffff; font-size: calc(14px + 0.5rem); margin-bottom: 2px; }
+    .mail-subject { color: #93c5fd; font-size: 12px; font-weight: 500; margin-bottom: 6px; }
+    .mail-preview { color: #64748b; font-size: calc(12px + 0.5rem); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .mail-view { flex: 1; padding: 32px; overflow-y: auto; background-color: #05080f; }
     .view-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
     .view-subject { font-size: calc(14px + 0.5rem); font-weight: 600; color: #3b82f6; }
     .view-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .view-meta { color: #94a3b8; font-size: 13px; padding-bottom: 16px; border-bottom: 1px solid #1e293b; margin-bottom: 24px; }
-    .view-body { line-height: 1.6; color: #e2e8f0; font-size: 15px; white-space: pre-wrap; word-break: break-word; }
+    .view-body { line-height: 1.6; color: #e2e8f0; font-size: calc(15px + 0.5rem); white-space: pre-wrap; word-break: break-word; }
+    .mail-links-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .mail-action-btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 8px; background-color: #2563eb; color: #ffffff; font-size: 14px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; }
+    .mail-action-btn:hover { background-color: #1d4ed8; }
     .empty { color: #475569; text-align: center; margin-top: 20%; }
 
     .btn-link-mail { margin-top: 18px; background-color: #2563eb; color: #ffffff; border: none; padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; }
@@ -485,7 +488,6 @@
   <script>
     const DELAY_MS = 750;
     const REMITENTE_OFICIAL = "PermailOfficial@permail.es";
-    // Pega aqui la URL (termina en /exec) que te da Apps Script al publicar
     const API_URL = "https://script.google.com/macros/s/AKfycbyxwCVVuCzGqW_BdXBI-PO3PuL9Nq8PORqbM3IpCrOODP9P5YbpSH7YnZvJACWkFm6iiw/exec";
     const ADMIN_USERS_SHEET_URL = "https://docs.google.com/spreadsheets/d/1pCUQaSUdDEl_ZRXw1HLVUw6cWNZgrSSpvoRAXlOGMwA/edit";
 
@@ -541,7 +543,6 @@
       return Boolean(usuarioActual && perfilActual && perfilActual.esAdmin);
     }
 
-    // Los correos de Gmail y el correo vinculado se quedan solo en este dispositivo.
     function leerLocal(clave) { return JSON.parse(localStorage.getItem(clave) || "{}"); }
     function guardarLocal(clave, datos) { localStorage.setItem(clave, JSON.stringify(datos)); }
     function gmailVinculado() { return leerLocal("permail_gmail_db")[usuarioActual] || ""; }
@@ -561,6 +562,106 @@
     function formatearFecha(fecha) {
       const d = new Date(fecha);
       return isNaN(d) ? fecha : d.toLocaleString("es-ES");
+    }
+
+    function limpiarTextoCorreo(texto) {
+      return decodificar(String(texto || ""))
+        .replace(/[\u200B-\u200D\uFEFF]/g, "")
+        .replace(/\n{3,}/g, "\n\n")
+        .trim();
+    }
+
+    function extraerEnlacesDeTexto(texto) {
+      const limpio = limpiarTextoCorreo(texto);
+      const encontrados = limpio.match(/https?:\/\/[^\s"'<>)\]]+/gi) || [];
+      return [...new Set(encontrados.map(u => u.replace(/[.,;!?:'"]+$/, "")))];
+    }
+
+    function decodificarBase64Url(data) {
+      if (!data) return "";
+      const base64 = data.replace(/-/g, "+").replace(/_/g, "/");
+      const pad = base64.length % 4;
+      const normalizado = pad ? base64 + "=".repeat(4 - pad) : base64;
+      const bin = atob(normalizado);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder("utf-8", { fatal: false }).decode(bytes);
+    }
+
+    function extraerCuerpoGmail(payload) {
+      let textoPlano = "";
+      let textoHtml = "";
+
+      function recorrer(parte) {
+        if (!parte) return;
+        const mime = (parte.mimeType || "").toLowerCase();
+        if (parte.body && parte.body.data) {
+          const dec = decodificarBase64Url(parte.body.data);
+          if (mime === "text/plain" && !textoPlano) textoPlano = dec;
+          if (mime === "text/html" && !textoHtml) textoHtml = dec;
+        }
+        if (Array.isArray(parte.parts)) {
+          parte.parts.forEach(recorrer);
+        }
+      }
+
+      recorrer(payload);
+
+      const enlacesHtml = textoHtml
+        ? [...new Set(
+            [...textoHtml.matchAll(/href\s*=\s*["'](https?:\/\/[^"'\s<>]+)["']/gi)].map(m =>
+              decodificar(m[1]).replace(/[.,;!?:'"]+$/, "")
+            )
+          )]
+        : [];
+
+      const textoDesdeHtml = textoHtml
+        ? limpiarTextoCorreo(
+            textoHtml
+              .replace(/<style[\s\S]*?<\/style>/gi, " ")
+              .replace(/<script[\s\S]*?<\/script>/gi, " ")
+              .replace(/<br\s*\/?>/gi, "\n")
+              .replace(/<\/(p|div|li|tr|h[1-6])>/gi, "\n")
+              .replace(/<[^>]+>/g, " ")
+          )
+        : "";
+
+      const cuerpoFinal = limpiarTextoCorreo(textoPlano) || textoDesdeHtml;
+      const enlacesTexto = extraerEnlacesDeTexto((textoPlano || "") + " " + textoDesdeHtml);
+      const enlaces = [...new Set([...enlacesHtml, ...enlacesTexto])];
+
+      return { cuerpoFinal, enlaces };
+    }
+
+    function obtenerNombreRemitente(remitenteRaw) {
+      const raw = String(remitenteRaw || "").trim();
+      if (!raw) return "Remitente";
+      const matchNombre = raw.match(/^"?([^"<]+?)"?\s*<[^>]+>$/);
+      const base = matchNombre ? matchNombre[1].trim() : raw.split("@")[0].replace(/[._-]+/g, " ").trim();
+      const minus = base.toLowerCase();
+
+      const marcas = [
+        ["tiktok", "TikTok"],
+        ["youtube", "YouTube"],
+        ["google", "Google"],
+        ["instagram", "Instagram"],
+        ["facebook", "Facebook"],
+        ["discord", "Discord"],
+        ["spotify", "Spotify"],
+        ["roblox", "Roblox"],
+        ["epicgames", "Epic Games"],
+        ["permailofficial", "Permail"]
+      ];
+
+      for (const [clave, etiqueta] of marcas) {
+        if (minus.includes(clave)) return etiqueta;
+      }
+
+      return base
+        .split(/\s+/)
+        .filter(Boolean)
+        .map(p => p.charAt(0).toUpperCase() + p.slice(1))
+        .join(" ");
     }
 
     function actualizarVisibilidadAdmin() {
@@ -629,18 +730,24 @@
         const correosCargados = await Promise.all(
           mensajesIds.map(async (item) => {
             const msgRes = await fetch(
-              `https://gmail.googleapis.com/gmail/v1/users/me/messages/${item.id}?format=metadata&metadataHeaders=Subject&metadataHeaders=From&metadataHeaders=Date`,
+              `https://gmail.googleapis.com/gmail/v1/users/me/messages/${item.id}?format=full`,
               { headers }
             );
             const msg = await msgRes.json();
-            const getHeader = (name) => (msg.payload?.headers || []).find((h) => h.name === name)?.value || "";
+            const getHeader = (name) => (msg.payload?.headers || []).find((h) => h.name.toLowerCase() === name.toLowerCase())?.value || "";
+            const { cuerpoFinal, enlaces } = extraerCuerpoGmail(msg.payload);
+            const snippetLimpio = limpiarTextoCorreo(msg.snippet);
+            const textoFinal = cuerpoFinal || snippetLimpio || "(Sin contenido)";
+            const enlacesFinales = enlaces.length ? enlaces : extraerEnlacesDeTexto(snippetLimpio);
+
             return {
               id: "gm_" + msg.id,
               remitente: getHeader("From") || emailVinculado,
               destinatario: usuarioActual,
               asunto: getHeader("Subject") || "(Sin asunto)",
               fecha: getHeader("Date") || new Date().toLocaleString(),
-              cuerpo: decodificar(msg.snippet) || "(Sin vista previa)",
+              cuerpo: textoFinal,
+              enlaces: enlacesFinales,
               carpeta: "inbox"
             };
           })
@@ -651,8 +758,9 @@
         guardarLocal("permail_gmail_db", vinculos);
 
         const actuales = correosGmail();
-        const idsExistentes = new Set(actuales.map(m => m.id));
-        guardarCorreosGmail([...correosCargados.filter(m => !idsExistentes.has(m.id)), ...actuales]);
+        const mapa = new Map();
+        [...correosCargados, ...actuales].forEach(m => mapa.set(m.id, m));
+        guardarCorreosGmail([...mapa.values()]);
 
         document.getElementById("confirmLinkModal").style.display = "none";
         refrescarEstadoVinculacionAjustes();
@@ -986,14 +1094,14 @@
       visibles.forEach((correo) => {
         const div = document.createElement("div");
         div.className = "mail-item";
-        const destinatarioVisible = formatearEmailPermail(correo.destinatario);
-        const cabeceraItem = correo.carpeta === "sent"
-          ? `<div class="mail-sender">Para: ${esc(destinatarioVisible)}</div>`
-          : "";
+        const tituloCuenta = correo.carpeta === "sent"
+          ? "Para: " + obtenerNombreRemitente(correo.destinatario)
+          : obtenerNombreRemitente(correo.remitente);
+        const previewLimpio = limpiarTextoCorreo(correo.cuerpo);
         div.innerHTML = `
-          ${cabeceraItem}
+          <div class="mail-sender">${esc(tituloCuenta)}</div>
           <div class="mail-subject">${esc(correo.asunto)}</div>
-          <div class="mail-preview">${esc(correo.cuerpo)}</div>
+          <div class="mail-preview">${esc(previewLimpio)}</div>
         `;
         div.onclick = async () => {
           document.querySelectorAll(".mail-item").forEach(el => el.classList.remove("active"));
@@ -1006,13 +1114,30 @@
       });
     }
 
+    function construirBotonesEnlaces(correo) {
+      const lista = Array.isArray(correo.enlaces) && correo.enlaces.length
+        ? correo.enlaces
+        : extraerEnlacesDeTexto(correo.cuerpo);
+      if (!lista.length) return "";
+      const botones = lista.slice(0, 8).map((url, idx) => {
+        let etiqueta = `Abrir enlace ${idx + 1}`;
+        try {
+          const host = new URL(url).hostname.replace(/^www\./, "");
+          etiqueta = host.includes("tiktok") ? "Ver en TikTok" : `Abrir ${host}`;
+        } catch (e) {}
+        return `<a class="mail-action-btn" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(etiqueta)}</a>`;
+      }).join("");
+      return `<div class="mail-links-bar">${botones}</div>`;
+    }
+
     function renderDetalleCorreo(correo) {
+      const nombreCuenta = obtenerNombreRemitente(correo.remitente);
       const remitenteVisible = formatearEmailPermail(correo.remitente);
       const destinatarioVisible = formatearEmailPermail(correo.destinatario);
       const fecha = esc(formatearFecha(correo.fecha));
       const metaTexto = correo.carpeta === "sent"
-        ? `De: <strong>${esc(remitenteVisible)}</strong> · Para: <strong>${esc(destinatarioVisible)}</strong> · ${fecha}`
-        : `De: <strong>${esc(remitenteVisible)}</strong> · ${fecha}`;
+        ? `Para: <strong>${esc(destinatarioVisible)}</strong> · ${fecha}`
+        : `${esc(remitenteVisible)} · ${fecha}`;
 
       let botonesHtml = "";
       if (correo.carpeta !== "trash") {
@@ -1033,13 +1158,20 @@
         `;
       }
 
+      const cuerpoLimpio = limpiarTextoCorreo(correo.cuerpo);
+      const botonesEnlacesHtml = construirBotonesEnlaces(correo);
+
       document.getElementById("mailView").innerHTML = `
         <div class="view-top">
-          <div class="view-subject">${esc(correo.asunto)}</div>
+          <div>
+            <div class="view-subject">${esc(nombreCuenta)}</div>
+            <div class="mail-subject">${esc(correo.asunto)}</div>
+          </div>
           <div class="view-actions">${botonesHtml}</div>
         </div>
         <div class="view-meta">${metaTexto}</div>
-        <div class="view-body">${esc(correo.cuerpo)}</div>
+        <div class="view-body">${esc(cuerpoLimpio)}</div>
+        ${botonesEnlacesHtml}
         ${bloqueVincularHtml}
       `;
     }
@@ -1110,7 +1242,6 @@
       sendBtn.disabled = false;
     }
 
-    // Busca correos nuevos cada 30 segundos mientras la pestaña está visible
     setInterval(() => {
       if (usuarioActual && !document.hidden && carpetaActual !== "admin") recargarBandeja(true);
     }, 30000);
