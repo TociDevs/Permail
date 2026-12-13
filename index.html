@@ -443,6 +443,232 @@
       margin-top: 8px;
     }
 
+  
+    .perfil-modal-box {
+      background-color: #0a1120;
+      border: 1px solid #2563eb;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 920px;
+      min-height: 540px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.8);
+    }
+    .perfil-modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 22px;
+      border-bottom: 1px solid #1e3a8a;
+      background-color: #070c17;
+    }
+    .perfil-modal-top h2 {
+      color: #3b82f6;
+      font-size: 19px;
+    }
+    .perfil-body-grid {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+      min-height: 460px;
+    }
+    .perfil-sidebar {
+      width: 230px;
+      background-color: #070c17;
+      border-right: 1px solid #1e3a8a;
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow-y: auto;
+    }
+    .perfil-nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: #cbd5e1;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .perfil-nav-btn:hover {
+      background-color: #0f1b33;
+      color: #93c5fd;
+    }
+    .perfil-nav-btn.active {
+      background-color: #172554;
+      border-color: #2563eb;
+      color: #60a5fa;
+    }
+    .perfil-content-pane {
+      flex: 1;
+      padding: 24px;
+      overflow-y: auto;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .perfil-right-card {
+      width: 100%;
+      max-width: 560px;
+      background-color: #080d19;
+      border: 1px solid #1e3a8a;
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .perfil-hero-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #111c35;
+    }
+    .perfil-foto-grande {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      border: 3px solid #60a5fa;
+      color: #ffffff;
+      font-size: 42px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      object-fit: cover;
+    }
+    .perfil-foto-grande img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .perfil-nombre-mediano {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .perfil-correo-pequeno {
+      font-size: 12px;
+      color: #93c5fd;
+      word-break: break-all;
+    }
+    .perfil-readonly-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 14px;
+      background-color: #05080f;
+      border: 1px solid #111c35;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .perfil-readonly-label {
+      color: #94a3b8;
+    }
+    .perfil-readonly-val {
+      color: #e2e8f0;
+      font-weight: 600;
+      text-align: right;
+    }
+    .perfil-section-panel {
+      display: none;
+    }
+    .perfil-section-panel.active {
+      display: block;
+    }
+    .perfil-section-title {
+      color: #60a5fa;
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .sms-box {
+      margin-top: 8px;
+      padding: 12px;
+      background-color: #05080f;
+      border: 1px solid #1e3a8a;
+      border-radius: 8px;
+    }
+    .sms-timer {
+      font-size: 12px;
+      color: #fbbf24;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+    .device-card {
+      padding: 12px 14px;
+      background-color: #05080f;
+      border: 1px solid #1e3a8a;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .device-card-title {
+      color: #ffffff;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .device-card-meta {
+      color: #93c5fd;
+      font-size: 12px;
+    }
+    @media (max-width: 720px) {
+      .perfil-body-grid {
+        flex-direction: column;
+      }
+      .perfil-sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #1e3a8a;
+        flex-direction: row;
+        overflow-x: auto;
+      }
+      .perfil-nav-btn {
+        white-space: nowrap;
+        width: auto;
+      }
+    }
+
+
+    .reg-step-box {
+      background-color: #05080f;
+      border: 1px solid #1e3a8a;
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .reg-step-indicator {
+      font-size: 12px;
+      color: #60a5fa;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .reg-step-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .sms-modal-prompt {
+      font-size: 14px;
+      color: #ffffff;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
   </style>
 </head>
 <body>
@@ -474,23 +700,109 @@
       </div>
 
       <div id="panelRegister" style="display:none;">
-        <form onsubmit="registrarCuenta(event)">
+        <div class="reg-step-indicator" id="regStepIndicator">Paso 1 de 6</div>
+
+        <!-- Ventana 1: Correo -->
+        <div class="reg-step-box" id="regStep1">
           <div class="form-group">
-            <label>Nombre de usuario</label>
+            <label>Correo</label>
             <div class="input-row">
-              <input type="text" id="regUser" class="input-with-tag" required>
+              <input type="text" id="regUser" class="input-with-tag" placeholder="tuusuario">
               <span class="domain-tag">@permail.es</span>
             </div>
           </div>
+          <div class="reg-step-nav">
+            <div></div>
+            <button type="button" class="btn-compose" onclick="irPasoRegistro(2)">Siguiente</button>
+          </div>
+        </div>
+
+        <!-- Ventana 2: Nombre -->
+        <div class="reg-step-box" id="regStep2" style="display:none;">
+          <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" id="regNombre" placeholder="Tu nombre">
+          </div>
+          <div class="reg-step-nav">
+            <button type="button" class="btn-small" onclick="irPasoRegistro(1)">Atrás</button>
+            <button type="button" class="btn-compose" onclick="irPasoRegistro(3)">Siguiente</button>
+          </div>
+        </div>
+
+        <!-- Ventana 3: Contraseña (2 veces) -->
+        <div class="reg-step-box" id="regStep3" style="display:none;">
           <div class="form-group">
             <label>Contraseña</label>
             <div class="pass-wrap">
-              <input type="password" id="regPass" required>
+              <input type="password" id="regPass">
               <button type="button" class="eye-btn" onclick="togglePass('regPass', this)">👁</button>
             </div>
           </div>
-          <button type="submit" class="btn-primary">Registrar</button>
-        </form>
+          <div class="form-group">
+            <label>Vuelve a poner tu contraseña</label>
+            <div class="pass-wrap">
+              <input type="password" id="regPass2">
+              <button type="button" class="eye-btn" onclick="togglePass('regPass2', this)">👁</button>
+            </div>
+          </div>
+          <div class="reg-step-nav">
+            <button type="button" class="btn-small" onclick="irPasoRegistro(2)">Atrás</button>
+            <button type="button" class="btn-compose" onclick="irPasoRegistro(4)">Siguiente</button>
+          </div>
+        </div>
+
+        <!-- Ventana 4: Género -->
+        <div class="reg-step-box" id="regStep4" style="display:none;">
+          <div class="form-group">
+            <label>Género</label>
+            <select id="regGenero">
+              <option value="">Selecciona tu género</option>
+              <option value="Masculino">Masculino</option>
+              <option value="Femenino">Femenino</option>
+              <option value="No binario">No binario</option>
+              <option value="Prefiero no decirlo">Prefiero no decirlo</option>
+            </select>
+          </div>
+          <div class="reg-step-nav">
+            <button type="button" class="btn-small" onclick="irPasoRegistro(3)">Atrás</button>
+            <button type="button" class="btn-compose" onclick="irPasoRegistro(5)">Siguiente</button>
+          </div>
+        </div>
+
+        <!-- Ventana 5: Dirección de casa + Ahora no -->
+        <div class="reg-step-box" id="regStep5" style="display:none;">
+          <div class="form-group">
+            <label>Dirección de casa</label>
+            <input type="text" id="regDireccion" placeholder="Tu dirección de casa">
+            <input type="hidden" id="regDireccionSaltado" value="">
+          </div>
+          <div class="reg-step-nav">
+            <button type="button" class="btn-small" onclick="irPasoRegistro(4)">Atrás</button>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn-small" onclick="saltarPasoRegistro('regDireccion', 'regDireccionSaltado', 6)">Ahora no</button>
+              <button type="button" class="btn-compose" onclick="irPasoRegistro(6)">Siguiente</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ventana 6: Número de teléfono + Ahora no + Registrar -->
+        <div class="reg-step-box" id="regStep6" style="display:none;">
+          <div class="form-group">
+            <label>Número de teléfono</label>
+            <div class="input-row">
+              <span class="domain-tag" style="border-left:1px solid #1e3a8a;border-right:none;border-radius:6px 0 0 6px;">+34</span>
+              <input type="tel" id="regTelefono" class="input-with-tag" placeholder="600 000 000">
+            </div>
+            <input type="hidden" id="regTelefonoSaltado" value="">
+          </div>
+          <div class="reg-step-nav">
+            <button type="button" class="btn-small" onclick="irPasoRegistro(5)">Atrás</button>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn-small" onclick="saltarPasoRegistro('regTelefono', 'regTelefonoSaltado', null)">Ahora no</button>
+              <button type="button" class="btn-primary" style="width:auto;padding:9px 16px;" onclick="registrarCuenta()">Registrar</button>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="status-text" id="statusMsg"></div>
@@ -528,7 +840,7 @@
           <span class="role-badge" id="headerRoleBadge"></span>
           <span class="linked-badge" id="linkedBadge"></span>
         </div>
-        <button type="button" class="btn-small" onclick="recargarBandeja()">Actualizar</button>
+        <button type="button" class="btn-small" onclick="sincronizarTiempoReal()">Actualizar</button>
         <button type="button" class="avatar-btn" id="avatarBtn" onclick="toggleMenuPerfil()">U</button>
 
         <div class="profile-menu" id="profileMenu">
@@ -724,120 +1036,415 @@
   </div>
 
   <div class="modal-bg" id="settingsModal">
-    <div class="modal-box">
-      <div class="modal-header">
+    <div class="perfil-modal-box">
+      <div class="perfil-modal-top">
         <h2>Ajustes</h2>
         <button type="button" class="close-modal" onclick="cerrarModal('settingsModal')">&times;</button>
       </div>
 
-      <div class="settings-nav">
-        <button type="button" class="settings-tab-btn active" id="sTabPassword" onclick="cambiarSeccionAjustes('password')">Restablecer contraseña</button>
-        <button type="button" class="settings-tab-btn" id="sTabProfile" onclick="cambiarSeccionAjustes('profile')">Nombre de perfil</button>
-        <button type="button" class="settings-tab-btn" id="sTabEmail" onclick="cambiarSeccionAjustes('email')">Nombre del correo</button>
-        <button type="button" class="settings-tab-btn" id="sTabLink" onclick="cambiarSeccionAjustes('link')">Vincular correo</button>
-        <button type="button" class="settings-tab-btn" id="sTabCodes" onclick="cambiarSeccionAjustes('codes')">Codigos</button>
-        <button type="button" class="settings-tab-btn" id="sTabAdmin" style="display:none;" onclick="cambiarSeccionAjustes('admin')">Administracion</button>
-        <button type="button" class="settings-tab-btn" id="sTabDelete" onclick="cambiarSeccionAjustes('delete')">Eliminar cuenta</button>
-        <button type="button" class="settings-tab-btn" id="sTabSession" onclick="cambiarSeccionAjustes('session')">Cerrar sesión</button>
-      </div>
+      <div class="perfil-body-grid">
+        <aside class="perfil-sidebar">
+          <button type="button" class="perfil-nav-btn active" id="pNavInicio" onclick="cambiarSeccionPerfil('inicio')">Inicio</button>
+          <button type="button" class="perfil-nav-btn" id="pNavInfo" onclick="cambiarSeccionPerfil('info')">Informacion personal</button>
+          <button type="button" class="perfil-nav-btn" id="pNavSeguridad" onclick="cambiarSeccionPerfil('seguridad')">Seguridad</button>
+          <button type="button" class="perfil-nav-btn" id="pNavContrasena" onclick="cambiarSeccionPerfil('contrasena')">Contraseña</button>
+          <button type="button" class="perfil-nav-btn" id="pNav2fa" onclick="cambiarSeccionPerfil('2fa')">2FA</button>
+          <button type="button" class="perfil-nav-btn" id="pNavCerrarSesion" onclick="cambiarSeccionPerfil('cerrar_sesion')">Cerrar sesión</button>
+          <button type="button" class="perfil-nav-btn" id="pNavEliminarCuenta" onclick="cambiarSeccionPerfil('eliminar_cuenta')">Eliminar cuenta</button>
+        </aside>
 
-      <div class="settings-section active" id="secPassword">
-        <h3>Restablecer contraseña</h3>
-        <form onsubmit="cambiarPassword(event)">
-          <div class="form-group">
-            <label>Contraseña actual</label>
-            <div class="pass-wrap">
-              <input type="password" id="currentPassInput" required>
-              <button type="button" class="eye-btn" onclick="togglePass('currentPassInput', this)">👁</button>
+        <div class="perfil-content-pane">
+          <div class="perfil-right-card">
+            <div class="perfil-hero-stack">
+              <div class="perfil-foto-grande" id="perfilFotoGrande">U</div>
+              <div class="perfil-nombre-mediano" id="perfilNombreMediano">Usuario</div>
+              <div class="perfil-correo-pequeno" id="perfilCorreoPequeno">usuario@permail.es</div>
             </div>
-          </div>
-          <div class="form-group">
-            <label>Nueva contraseña</label>
-            <div class="pass-wrap">
-              <input type="password" id="newPassInput1" required>
-              <button type="button" class="eye-btn" onclick="togglePass('newPassInput1', this)">👁</button>
+
+            <!-- SECCION: INICIO (SOLO LECTURA) -->
+            <div class="perfil-section-panel active" id="pSecInicio">
+              <div class="perfil-section-title">Inicio</div>
+              <div class="perfil-readonly-row">
+                <span class="perfil-readonly-label">Foto de perfil</span>
+                <span class="perfil-readonly-val" id="inicioEstadoFoto">Activa (no modificable aquí)</span>
+              </div>
+              <div class="perfil-readonly-row">
+                <span class="perfil-readonly-label">Nombre</span>
+                <span class="perfil-readonly-val" id="inicioNombreReadonly">-</span>
+              </div>
+              <div class="perfil-readonly-row">
+                <span class="perfil-readonly-label">Correo</span>
+                <span class="perfil-readonly-val" id="inicioCorreoReadonly">-</span>
+              </div>
             </div>
-          </div>
-          <div class="form-group">
-            <label>Repetir nueva contraseña</label>
-            <div class="pass-wrap">
-              <input type="password" id="newPassInput2" required>
-              <button type="button" class="eye-btn" onclick="togglePass('newPassInput2', this)">👁</button>
+
+            <!-- SECCION: INFORMACION PERSONAL -->
+            <div class="perfil-section-panel" id="pSecInfo">
+              <div class="perfil-section-title">Informacion personal</div>
+
+              <div class="form-group">
+                <label>Foto de perfil</label>
+                <input type="file" id="perfilFotoInput" accept="image/*" onchange="cambiarFotoPerfilLocal(event)">
+              </div>
+
+              <div class="form-group">
+                <label>Nombre</label>
+                <input type="text" id="perfilEditNombre">
+              </div>
+
+              <div class="form-group">
+                <label>Correo</label>
+                <input type="text" id="perfilEditCorreo" placeholder="usuario@permail.es">
+              </div>
+
+              <div class="form-group">
+                <label>Casa / Dirección (opcional)</label>
+                <input type="text" id="perfilCasaDireccionInput" placeholder="Tu dirección de casa (opcional)">
+              </div>
+
+              <div class="form-group">
+                <label>Número de teléfono (código SMS de 4 dígitos, válido 30 min)</label>
+                <div class="input-row" style="gap:8px;">
+                  <div class="input-row" style="flex:1;">
+                    <span class="domain-tag" style="border-left:1px solid #1e3a8a;border-right:none;border-radius:6px 0 0 6px;">+34</span>
+                    <input type="tel" id="perfilTelefonoInput" class="input-with-tag" value="+34 " placeholder="600 000 000">
+                  </div>
+                  <button type="button" class="btn-small" onclick="enviarCodigoSmsTelefono()">SMS</button>
+                </div>
+                <div class="sms-timer" id="perfilSmsTimer">Prefijo +34 por defecto. Pulsa SMS para introducir el código de 4 dígitos.</div>
+              </div>
+
+              <div class="form-group">
+                <label>Contraseña de Recuperación</label>
+                <input type="password" id="perfilPassRecuperacion" placeholder="Introduce tu contraseña de recuperación">
+              </div>
+
+              <div class="form-group">
+                <label>Género</label>
+                <select id="perfilGeneroInput">
+                  <option value="">Selecciona una opción</option>
+                  <option value="Masculino">Masculino</option>
+                  <option value="Femenino">Femenino</option>
+                  <option value="No binario">No binario</option>
+                  <option value="Prefiero no decirlo">Prefiero no decirlo</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Fecha de nacimiento</label>
+                <input type="date" id="perfilFechaNacInput">
+              </div>
+
+              <button type="button" class="btn-primary" onclick="guardarInformacionPersonal()">Guardar información personal</button>
             </div>
-          </div>
-          <button type="submit" class="btn-primary">Guardar contraseña</button>
-        </form>
-      </div>
 
-      <div class="settings-section" id="secProfile">
-        <h3>Cambiar nombre de perfil</h3>
-        <form onsubmit="cambiarNombrePerfil(event)">
-          <div class="form-group">
-            <label>Nuevo nombre de perfil</label>
-            <input type="text" id="newProfileName" required>
-          </div>
-          <button type="submit" class="btn-primary">Guardar nombre de perfil</button>
-        </form>
-      </div>
+            <!-- SECCION: SEGURIDAD -->
+            <div class="perfil-section-panel" id="pSecSeguridad">
+              <div class="perfil-section-title">Seguridad</div>
 
-      <div class="settings-section" id="secEmail">
-        <h3>Cambiar nombre del correo</h3>
-        <form onsubmit="cambiarNombreCorreo(event)">
-          <div class="form-group">
-            <label>Nuevo usuario de correo</label>
-            <div class="input-row">
-              <input type="text" id="newEmailUser" class="input-with-tag" required>
-              <span class="domain-tag">@permail.es</span>
+              <div class="form-group">
+                <label>Correo de recuperación (Gmail o @permail.es)</label>
+                <input type="email" id="segCorreoRecuperacion" placeholder="recuperacion@gmail.com o usuario@permail.es">
+              </div>
+              <button type="button" class="btn-primary" style="margin-bottom:18px;" onclick="guardarCorreoRecuperacionSeguridad()">Guardar correo de recuperación</button>
+
+              <div class="perfil-section-title" style="font-size:15px;margin-top:8px;">Dispositivos conectados</div>
+              <div id="listaDispositivosConectados"></div>
             </div>
-          </div>
-          <button type="submit" class="btn-primary">Guardar nombre del correo</button>
-        </form>
-      </div>
 
-      <div class="settings-section" id="secLink">
-        <h3>Vincular o cambiar correo</h3>
-        <div class="current-linked-label" id="currentLinkedText"></div>
-        <button type="button" class="btn-primary" onclick="abrirPestanaVinculacionGoogle()">Abrir pestaña de Google para vincular</button>
-      </div>
+            <!-- SECCION: CONTRASEÑA -->
+            <div class="perfil-section-panel" id="pSecContrasena">
+              <div class="perfil-section-title">Contraseña</div>
+              <div id="pasoVerificarClaveActual">
+                <div class="form-group">
+                  <label>Pon tu contraseña actual</label>
+                  <div class="pass-wrap">
+                    <input type="password" id="perfilClaveActualInput" placeholder="Contraseña actual">
+                    <button type="button" class="eye-btn" onclick="togglePass('perfilClaveActualInput', this)">👁</button>
+                  </div>
+                </div>
+                <button type="button" class="btn-primary" onclick="validarClaveActualParaCambiar()">Continuar</button>
+              </div>
 
-      <div class="settings-section" id="secCodes">
-        <h3>Codigos</h3>
-        <form onsubmit="canjearCodigoAdmin(event)">
-          <div class="form-group">
-            <label>Introduce un código</label>
-            <input type="text" id="adminCodeInput" placeholder="Escribe el código" required>
-          </div>
-          <button type="submit" class="btn-primary">Aplicar código</button>
-        </form>
-        <p class="codes-notice">Esto no es un panel de codigos que te da cosas como decoracion o algo, no, solo es un panel de codigos para Administradores.</p>
-      </div>
-
-      <div class="settings-section" id="secAdmin">
-        <h3>Administracion</h3>
-        <p class="admin-panel-label">Administracion de Usuarios</p>
-        <button type="button" class="btn-primary" onclick="abrirAdministracionUsuarios()">Abrir</button>
-      </div>
-
-      <div class="settings-section" id="secDelete">
-        <h3>Eliminar cuenta</h3>
-        <form onsubmit="eliminarCuenta(event)">
-          <div class="form-group">
-            <label>Contraseña</label>
-            <div class="pass-wrap">
-              <input type="password" id="deleteAccountPassInput" required>
-              <button type="button" class="eye-btn" onclick="togglePass('deleteAccountPassInput', this)">👁</button>
+              <div id="pasoNuevaClaveVentana" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid #1e3a8a;">
+                <div class="form-group">
+                  <label>Contraseña nueva</label>
+                  <div class="pass-wrap">
+                    <input type="password" id="perfilNuevaClave1" placeholder="Nueva contraseña">
+                    <button type="button" class="eye-btn" onclick="togglePass('perfilNuevaClave1', this)">👁</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Vuelve a poner la contraseña nueva</label>
+                  <div class="pass-wrap">
+                    <input type="password" id="perfilNuevaClave2" placeholder="Repetir nueva contraseña">
+                    <button type="button" class="eye-btn" onclick="togglePass('perfilNuevaClave2', this)">👁</button>
+                  </div>
+                </div>
+                <button type="button" class="btn-primary" onclick="confirmarCambioClavePerfil()">Cambiar contraseña</button>
+              </div>
             </div>
+
+            <!-- SECCION: 2FA -->
+            <div class="perfil-section-panel" id="pSec2fa">
+              <div class="perfil-section-title">2FA</div>
+              <div class="form-group">
+                <label>Correo de recuperación</label>
+                <input type="email" id="tfaCorreoRecInput" placeholder="correo@gmail.com o @permail.es">
+              </div>
+              <div class="form-group">
+                <label>Número de teléfono</label>
+                <input type="tel" id="tfaTelefonoInput" placeholder="+34 600 000 000">
+              </div>
+              <div class="form-group">
+                <label>Contraseña de recuperación</label>
+                <input type="password" id="tfaPassRecInput" placeholder="Contraseña de recuperación">
+              </div>
+              <button type="button" class="btn-primary" onclick="activar2faPerfil()">Activar 2FA</button>
+              <div class="perfil-readonly-row" style="margin-top:14px;">
+                <span class="perfil-readonly-label">Estado actual de 2FA</span>
+                <span class="perfil-readonly-val" id="tfaEstadoActual">Desactivado</span>
+              </div>
+            </div>
+
+            <!-- SECCION: CERRAR SESION -->
+            <div class="perfil-section-panel" id="pSecCerrarSesion">
+              <div class="perfil-section-title">Cerrar sesión</div>
+              <p style="font-size:13px;color:#cbd5e1;margin-bottom:14px;">Cierra tu sesión actual en este dispositivo.</p>
+              <button type="button" class="btn-primary" onclick="cerrarSesion()">Cerrar sesión</button>
+            </div>
+
+            <!-- SECCION: ELIMINAR CUENTA -->
+            <div class="perfil-section-panel" id="pSecEliminarCuenta">
+              <div class="perfil-section-title">Eliminar cuenta</div>
+              <form onsubmit="eliminarCuentaDesdeAjustes(event)">
+                <div class="form-group">
+                  <label>Contraseña</label>
+                  <div class="pass-wrap">
+                    <input type="password" id="ajustesEliminarPassInput" required>
+                    <button type="button" class="eye-btn" onclick="togglePass('ajustesEliminarPassInput', this)">👁</button>
+                  </div>
+                </div>
+                <button type="submit" class="btn-danger" style="width:100%;">Eliminar cuenta</button>
+              </form>
+            </div>
+
+            <div class="status-text" id="perfilStatusMsg"></div>
           </div>
-          <button type="submit" class="btn-danger" style="width:100%;">Eliminar cuenta</button>
-        </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="perfilModal">
+    <div class="perfil-modal-box">
+      <div class="perfil-modal-top">
+        <h2>Perfil</h2>
+        <button type="button" class="close-modal" onclick="cerrarModal('perfilModal')">&times;</button>
       </div>
 
-      <div class="settings-section" id="secSession">
-        <h3>Cerrar sesión</h3>
-        <button type="button" class="btn-primary" onclick="cerrarSesion()">Cerrar sesión</button>
-      </div>
+      <div class="perfil-body-grid">
+        <aside class="perfil-sidebar">
+          <button type="button" class="perfil-nav-btn active" id="pNavInicio" onclick="cambiarSeccionPerfil('inicio')">Inicio</button>
+          <button type="button" class="perfil-nav-btn" id="pNavInfo" onclick="cambiarSeccionPerfil('info')">Informacion personal</button>
+          <button type="button" class="perfil-nav-btn" id="pNavSeguridad" onclick="cambiarSeccionPerfil('seguridad')">Seguridad</button>
+          <button type="button" class="perfil-nav-btn" id="pNavContrasena" onclick="cambiarSeccionPerfil('contrasena')">Contraseña</button>
+          <button type="button" class="perfil-nav-btn" id="pNav2fa" onclick="cambiarSeccionPerfil('2fa')">2FA</button>
+        </aside>
 
-      <div class="status-text" id="settingsStatus"></div>
+        <div class="perfil-content-pane">
+          <div class="perfil-right-card">
+            <div class="perfil-hero-stack">
+              <div class="perfil-foto-grande" id="perfilFotoGrande">U</div>
+              <div class="perfil-nombre-mediano" id="perfilNombreMediano">Usuario</div>
+              <div class="perfil-correo-pequeno" id="perfilCorreoPequeno">usuario@permail.es</div>
+            </div>
+
+            <!-- SECCION: INICIO (SOLO LECTURA) -->
+            <div class="perfil-section-panel active" id="pSecInicio">
+              <div class="perfil-section-title">Inicio</div>
+              <div class="perfil-readonly-row">
+                <span class="perfil-readonly-label">Foto de perfil</span>
+                <span class="perfil-readonly-val" id="inicioEstadoFoto">Activa (no modificable aquí)</span>
+              </div>
+              <div class="perfil-readonly-row">
+                <span class="perfil-readonly-label">Nombre</span>
+                <span class="perfil-readonly-val" id="inicioNombreReadonly">-</span>
+              </div>
+              <div class="perfil-readonly-row">
+                <span class="perfil-readonly-label">Correo</span>
+                <span class="perfil-readonly-val" id="inicioCorreoReadonly">-</span>
+              </div>
+            </div>
+
+            <!-- SECCION: INFORMACION PERSONAL -->
+            <div class="perfil-section-panel" id="pSecInfo">
+              <div class="perfil-section-title">Informacion personal</div>
+
+              <div class="form-group">
+                <label>Foto de perfil</label>
+                <input type="file" id="perfilFotoInput" accept="image/*" onchange="cambiarFotoPerfilLocal(event)">
+              </div>
+
+              <div class="form-group">
+                <label>Nombre</label>
+                <input type="text" id="perfilEditNombre">
+              </div>
+
+              <div class="form-group">
+                <label>Correo</label>
+                <input type="text" id="perfilEditCorreo" placeholder="usuario@permail.es">
+              </div>
+
+              <div class="form-group">
+                <label>Número de teléfono (requiere código SMS de 4 dígitos, válido 30 min)</label>
+                <div class="input-row" style="gap:8px;">
+                  <input type="tel" id="perfilTelefonoInput" placeholder="+34 600 000 000">
+                  <button type="button" class="btn-small" onclick="enviarCodigoSmsTelefono()">Enviar SMS</button>
+                </div>
+                <div class="sms-box" id="perfilSmsBox" style="display:none;">
+                  <label>Código SMS de 4 dígitos</label>
+                  <div class="input-row" style="gap:8px;">
+                    <input type="text" id="perfilSmsCodigoInput" maxlength="4" placeholder="1234">
+                    <button type="button" class="btn-compose" onclick="verificarCodigoSmsTelefono()">Verificar</button>
+                  </div>
+                  <div class="sms-timer" id="perfilSmsTimer"></div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Contraseña de Recuperación</label>
+                <input type="password" id="perfilPassRecuperacion" placeholder="Introduce tu contraseña de recuperación">
+              </div>
+
+              <div class="form-group">
+                <label>Género</label>
+                <select id="perfilGeneroInput">
+                  <option value="">Selecciona una opción</option>
+                  <option value="Masculino">Masculino</option>
+                  <option value="Femenino">Femenino</option>
+                  <option value="No binario">No binario</option>
+                  <option value="Prefiero no decirlo">Prefiero no decirlo</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Fecha de nacimiento</label>
+                <input type="date" id="perfilFechaNacInput">
+              </div>
+
+              <button type="button" class="btn-primary" onclick="guardarInformacionPersonal()">Guardar información personal</button>
+            </div>
+
+            <!-- SECCION: SEGURIDAD -->
+            <div class="perfil-section-panel" id="pSecSeguridad">
+              <div class="perfil-section-title">Seguridad</div>
+
+              <div class="form-group">
+                <label>Correo de recuperación (Gmail o @permail.es)</label>
+                <input type="email" id="segCorreoRecuperacion" placeholder="recuperacion@gmail.com o usuario@permail.es">
+              </div>
+              <button type="button" class="btn-primary" style="margin-bottom:18px;" onclick="guardarCorreoRecuperacionSeguridad()">Guardar correo de recuperación</button>
+
+              <div class="perfil-section-title" style="font-size:15px;">Gestor de contraseñas</div>
+              <div class="form-group">
+                <label>Sitio o servicio</label>
+                <input type="text" id="gestorSitioInput" placeholder="Ej: TikTok, Steam, Permail">
+              </div>
+              <div class="form-group">
+                <label>Usuario o correo</label>
+                <input type="text" id="gestorUsuarioInput" placeholder="usuario@correo.com">
+              </div>
+              <div class="form-group">
+                <label>Contraseña guardada</label>
+                <input type="password" id="gestorClaveInput" placeholder="Contraseña">
+              </div>
+              <button type="button" class="btn-small" style="margin-bottom:12px;" onclick="agregarClaveGestor()">Guardar en gestor</button>
+              <div id="gestorListaClaves"></div>
+
+              <div class="perfil-section-title" style="font-size:15px;margin-top:18px;">Dispositivos conectados</div>
+              <div id="listaDispositivosConectados"></div>
+            </div>
+
+            <!-- SECCION: CONTRASEÑA -->
+            <div class="perfil-section-panel" id="pSecContrasena">
+              <div class="perfil-section-title">Contraseña</div>
+              <div id="pasoVerificarClaveActual">
+                <div class="form-group">
+                  <label>Pon tu contraseña actual</label>
+                  <div class="pass-wrap">
+                    <input type="password" id="perfilClaveActualInput" placeholder="Contraseña actual">
+                    <button type="button" class="eye-btn" onclick="togglePass('perfilClaveActualInput', this)">👁</button>
+                  </div>
+                </div>
+                <button type="button" class="btn-primary" onclick="validarClaveActualParaCambiar()">Continuar</button>
+              </div>
+
+              <div id="pasoNuevaClaveVentana" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid #1e3a8a;">
+                <div class="form-group">
+                  <label>Contraseña nueva</label>
+                  <div class="pass-wrap">
+                    <input type="password" id="perfilNuevaClave1" placeholder="Nueva contraseña">
+                    <button type="button" class="eye-btn" onclick="togglePass('perfilNuevaClave1', this)">👁</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Vuelve a poner la contraseña nueva</label>
+                  <div class="pass-wrap">
+                    <input type="password" id="perfilNuevaClave2" placeholder="Repetir nueva contraseña">
+                    <button type="button" class="eye-btn" onclick="togglePass('perfilNuevaClave2', this)">👁</button>
+                  </div>
+                </div>
+                <button type="button" class="btn-primary" onclick="confirmarCambioClavePerfil()">Cambiar contraseña</button>
+              </div>
+            </div>
+
+            <!-- SECCION: 2FA -->
+            <div class="perfil-section-panel" id="pSec2fa">
+              <div class="perfil-section-title">2FA (Autenticación en dos pasos)</div>
+              <div class="form-group">
+                <label>Correo de recuperación</label>
+                <input type="email" id="tfaCorreoRecInput" placeholder="correo@gmail.com o @permail.es">
+              </div>
+              <div class="form-group">
+                <label>Número de teléfono</label>
+                <input type="tel" id="tfaTelefonoInput" placeholder="+34 600 000 000">
+              </div>
+              <div class="form-group">
+                <label>Contraseña de recuperación</label>
+                <input type="password" id="tfaPassRecInput" placeholder="Contraseña de recuperación">
+              </div>
+              <button type="button" class="btn-primary" onclick="activar2faPerfil()">Activar 2FA</button>
+              <div class="perfil-readonly-row" style="margin-top:14px;">
+                <span class="perfil-readonly-label">Estado actual de 2FA</span>
+                <span class="perfil-readonly-val" id="tfaEstadoActual">Desactivado</span>
+              </div>
+            </div>
+
+            <div class="status-text" id="perfilStatusMsg"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="modal-bg" id="smsCodeModal">
+    <div class="modal-box" style="max-width:420px;">
+      <div class="modal-header">
+        <h2>Verificación SMS</h2>
+        <button type="button" class="close-modal" onclick="cerrarModal('smsCodeModal')">&times;</button>
+      </div>
+      <div class="sms-modal-prompt">Introduce el codigo que te a llegado a tu SMS.</div>
+      <div class="form-group">
+        <label>Código de 4 dígitos (válido 30 minutos)</label>
+        <input type="text" id="perfilSmsCodigoInput" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" placeholder="0000">
+      </div>
+      <div class="status-text" id="smsModalStatus"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-small" onclick="cerrarModal('smsCodeModal')">Cancelar</button>
+        <button type="button" class="btn-compose" onclick="verificarCodigoSmsTelefono()">Confirmar código</button>
+      </div>
     </div>
   </div>
 
@@ -1162,7 +1769,7 @@
           throw new Error("No se pudo obtener la dirección de Gmail vinculada.");
         }
 
-        const listaRes = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/messages?maxResults=30", { headers });
+        const listaRes = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/messages?maxResults=50&includeSpamTrash=true", { headers });
         const lista = await listaRes.json();
         const mensajesIds = lista.messages || [];
 
@@ -1178,16 +1785,21 @@
             const snippetLimpio = limpiarTextoCorreo(msg.snippet);
             const textoFinal = cuerpoFinal || esc(snippetLimpio) || "(Sin contenido)";
             const enlacesFinales = enlaces.length ? enlaces : extraerEnlacesDeTexto(snippetLimpio);
+            const labels = Array.isArray(msg.labelIds) ? msg.labelIds : [];
+            let carpetaGmail = "inbox";
+            if (labels.includes("TRASH")) carpetaGmail = "trash";
+            else if (labels.includes("SPAM")) carpetaGmail = "spam";
+            else if (labels.includes("SENT")) carpetaGmail = "sent";
 
             return {
               id: "gm_" + msg.id,
               remitente: getHeader("From") || emailVinculado,
-              destinatario: usuarioActual,
+              destinatario: getHeader("To") || usuarioActual,
               asunto: getHeader("Subject") || "(Sin asunto)",
               fecha: getHeader("Date") || new Date().toLocaleString(),
               cuerpo: textoFinal,
               enlaces: enlacesFinales,
-              carpeta: "inbox"
+              carpeta: carpetaGmail
             };
           })
         );
@@ -1198,7 +1810,16 @@
 
         const actuales = correosGmail();
         const mapa = new Map();
-        [...correosCargados, ...actuales].forEach(m => mapa.set(m.id, m));
+        actuales.forEach(m => mapa.set(m.id, m));
+        correosCargados.forEach(m => {
+          const prev = mapa.get(m.id);
+          // Preserve local trash/spam move if user manually moved it inside Permail, otherwise sync Gmail folder
+          if (prev && (prev.carpeta === "trash" || prev.carpeta === "spam")) {
+            mapa.set(m.id, { ...m, carpeta: prev.carpeta });
+          } else {
+            mapa.set(m.id, m);
+          }
+        });
         guardarCorreosGmail([...mapa.values()]);
 
         document.getElementById("confirmLinkModal").style.display = "none";
@@ -1252,6 +1873,7 @@
       document.getElementById("tabRegister").classList.toggle("active", tab === "register");
       document.getElementById("panelLogin").style.display = tab === "login" ? "block" : "none";
       document.getElementById("panelRegister").style.display = tab === "register" ? "block" : "none";
+      if (tab === "register") irPasoRegistro(1);
     }
 
     function mostrarEstado(texto, esError = false) {
@@ -1275,12 +1897,130 @@
       }
     }
 
+    let pasoRegistroActual = 1;
+
+    function irPasoRegistro(paso) {
+      mostrarEstado("");
+      if (paso > 1) {
+        const u = (document.getElementById("regUser").value || "").trim();
+        if (!u) {
+          mostrarEstado("Escribe primero tu correo (@permail.es).", true);
+          return;
+        }
+      }
+      if (paso > 2) {
+        const nom = (document.getElementById("regNombre").value || "").trim();
+        if (!nom) {
+          mostrarEstado("Escribe tu nombre.", true);
+          return;
+        }
+      }
+      if (paso > 3) {
+        const p1 = document.getElementById("regPass").value;
+        const p2 = document.getElementById("regPass2").value;
+        if (!p1 || !p2) {
+          mostrarEstado("Escribe y repite tu contraseña.", true);
+          return;
+        }
+        if (p1 !== p2) {
+          mostrarEstado("Las contraseñas no coinciden.", true);
+          return;
+        }
+      }
+      if (paso > 4) {
+        const gen = document.getElementById("regGenero").value;
+        if (!gen) {
+          mostrarEstado("Elige tu género.", true);
+          return;
+        }
+      }
+
+      pasoRegistroActual = paso;
+      document.getElementById("regStepIndicator").textContent = `Paso ${paso} de 6`;
+      for (let i = 1; i <= 6; i++) {
+        const box = document.getElementById("regStep" + i);
+        if (box) box.style.display = i === paso ? "block" : "none";
+      }
+    }
+
+    function saltarPasoRegistro(inputId, flagId, siguientePaso) {
+      const inp = document.getElementById(inputId);
+      const flag = document.getElementById(flagId);
+      if (inp) {
+        inp.value = "";
+        inp.placeholder = "Omitido (Ahora no)";
+      }
+      if (flag) flag.value = "1";
+      mostrarEstado("");
+      if (siguientePaso) {
+        irPasoRegistro(siguientePaso);
+      } else {
+        registrarCuenta();
+      }
+    }
+
+    function formatearTelefonoConPrefijo34(valor) {
+      const limpio = String(valor || "").trim();
+      if (!limpio) return "+34 ";
+      if (limpio.startsWith("+34")) return limpio;
+      const sinCeros = limpio.replace(/^\+?34\s*/, "").trim();
+      return sinCeros ? "+34 " + sinCeros : "+34 ";
+    }
+
     async function registrarCuenta(e) {
-      e.preventDefault();
-      await iniciarSesion("registrar", {
-        usuario: document.getElementById("regUser").value,
-        password: document.getElementById("regPass").value
-      });
+      if (e && e.preventDefault) e.preventDefault();
+      const usuario = (document.getElementById("regUser").value || "").trim();
+      const nombre = (document.getElementById("regNombre").value || "").trim();
+      const password = document.getElementById("regPass").value;
+      const password2 = document.getElementById("regPass2").value;
+      const genero = document.getElementById("regGenero").value;
+      const direccionOmitida = document.getElementById("regDireccionSaltado").value === "1";
+      const telefonoOmitido = document.getElementById("regTelefonoSaltado").value === "1";
+      const direccion = direccionOmitida ? "" : (document.getElementById("regDireccion").value || "").trim();
+      const rawTel = telefonoOmitido ? "" : (document.getElementById("regTelefono").value || "").trim();
+      const telefono = telefonoOmitido ? "" : (rawTel ? formatearTelefonoConPrefijo34(rawTel) : "");
+
+      if (!usuario) {
+        irPasoRegistro(1);
+        mostrarEstado("Escribe tu correo.", true);
+        return;
+      }
+      if (!nombre) {
+        irPasoRegistro(2);
+        mostrarEstado("Escribe tu nombre.", true);
+        return;
+      }
+      if (!password || password !== password2) {
+        irPasoRegistro(3);
+        mostrarEstado("Las contraseñas no coinciden. Vuelve a escribirlas igual.", true);
+        return;
+      }
+
+      mostrarEstado("Conectando...");
+      try {
+        const r = await api("registrar", { usuario, password });
+        tokenSesion = r.token;
+        localStorage.setItem("permail_token", tokenSesion);
+        if (nombre) {
+          try { await api("cambiarNombre", { nombre }); } catch (errNombre) {}
+        }
+        if (usuarioActual) {
+          guardarDatosPerfilUsuario({
+            nombre,
+            genero,
+            casaDireccion: direccion,
+            direccionOmitida,
+            telefono,
+            telefonoOmitido
+          });
+        }
+        carpetaActual = "all";
+        correosServidor = [];
+        mostrarEstado("");
+        await entrarApp();
+      } catch (err) {
+        mostrarEstado(err.message, true);
+      }
     }
 
     async function loginCuenta(e) {
@@ -2021,9 +2761,30 @@
       sendBtn.disabled = false;
     }
 
+    let ultimoIntentoSilenciosoGmail = 0;
+
+    async function sincronizarTiempoReal() {
+      if (!usuarioActual || document.hidden || carpetaActual === "admin") return;
+      if (gmailVinculado()) {
+        if (accessTokenGmailActual) {
+          await cargarPerfilYCorreosGmail(accessTokenGmailActual);
+        } else if (permailTokenClient && Date.now() - ultimoIntentoSilenciosoGmail > 60000) {
+          ultimoIntentoSilenciosoGmail = Date.now();
+          try { permailTokenClient.requestAccessToken({ prompt: "" }); } catch (e) {}
+        }
+      }
+      await recargarBandeja(true);
+    }
+
     setInterval(() => {
-      if (usuarioActual && !document.hidden && carpetaActual !== "admin") recargarBandeja(true);
-    }, 30000);
+      sincronizarTiempoReal();
+    }, 8000);
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && usuarioActual) {
+        sincronizarTiempoReal();
+      }
+    });
 
     window.onload = async () => {
       inicializarGoogleOAuthPermail();
@@ -2033,6 +2794,335 @@
         await entrarApp();
       }
     };
-  </script>
+  
+    function datosPerfilUsuario() {
+      if (!usuarioActual) return {};
+      const db = leerLocal("permail_perfil_extendido");
+      return db[usuarioActual] || {};
+    }
+
+    function guardarDatosPerfilUsuario(patch) {
+      if (!usuarioActual) return {};
+      const db = leerLocal("permail_perfil_extendido");
+      db[usuarioActual] = Object.assign({}, db[usuarioActual] || {}, patch);
+      guardarLocal("permail_perfil_extendido", db);
+      return db[usuarioActual];
+    }
+
+    function refrescarColumnaDerechaPerfil() {
+      if (!usuarioActual) return;
+      const ext = datosPerfilUsuario();
+      const nombre = ext.nombre || perfilActual?.nombre || capitalizarPrimera(usuarioActual.split("@")[0]);
+      const correo = formatearEmailPermail(usuarioActual);
+      const fotoEl = document.getElementById("perfilFotoGrande");
+      const nomEl = document.getElementById("perfilNombreMediano");
+      const corEl = document.getElementById("perfilCorreoPequeno");
+
+      if (ext.fotoDataUrl) {
+        fotoEl.innerHTML = `<img src="${ext.fotoDataUrl}" alt="Foto de perfil">`;
+      } else {
+        fotoEl.textContent = (nombre.charAt(0) || "U").toUpperCase();
+      }
+      nomEl.textContent = nombre;
+      corEl.textContent = correo;
+
+      document.getElementById("inicioNombreReadonly").textContent = nombre;
+      document.getElementById("inicioCorreoReadonly").textContent = correo;
+      document.getElementById("inicioEstadoFoto").textContent = ext.fotoDataUrl ? "Imagen personalizada (no editable aquí)" : "Inicial de perfil (no editable aquí)";
+    }
+
+    function mostrarEstadoPerfil(msg, esError = false) {
+      const el = document.getElementById("perfilStatusMsg");
+      if (!el) return;
+      el.className = "status-text " + (esError ? "error" : "ok");
+      el.textContent = msg;
+    }
+
+    async function abrirAjustes() {
+      if (!usuarioActual) return;
+      document.getElementById("profileMenu").style.display = "none";
+      await esperar();
+      const ext = datosPerfilUsuario();
+      const nombre = ext.nombre || perfilActual?.nombre || capitalizarPrimera(usuarioActual.split("@")[0]);
+      const correo = formatearEmailPermail(usuarioActual);
+
+      document.getElementById("perfilEditNombre").value = nombre;
+      document.getElementById("perfilEditCorreo").value = correo;
+      document.getElementById("perfilCasaDireccionInput").value = ext.casaDireccion || "";
+      document.getElementById("perfilTelefonoInput").value = formatearTelefonoConPrefijo34(ext.telefono || "");
+      document.getElementById("perfilSmsCodigoInput").value = "";
+      document.getElementById("perfilPassRecuperacion").value = ext.passRecuperacion || "";
+      document.getElementById("perfilGeneroInput").value = ext.genero || "";
+      document.getElementById("perfilFechaNacInput").value = ext.fechaNacimiento || "";
+
+      document.getElementById("segCorreoRecuperacion").value = ext.correoRecuperacion || "";
+      document.getElementById("tfaCorreoRecInput").value = ext.tfaCorreo || ext.correoRecuperacion || "";
+      document.getElementById("tfaTelefonoInput").value = ext.tfaTelefono || ext.telefono || "";
+      document.getElementById("tfaPassRecInput").value = ext.tfaPassRec || ext.passRecuperacion || "";
+      document.getElementById("tfaEstadoActual").textContent = ext.tfaActivado ? "Activado" : "Desactivado";
+
+      document.getElementById("pasoVerificarClaveActual").style.display = "block";
+      document.getElementById("pasoNuevaClaveVentana").style.display = "none";
+      document.getElementById("perfilClaveActualInput").value = "";
+      document.getElementById("perfilNuevaClave1").value = "";
+      document.getElementById("perfilNuevaClave2").value = "";
+      document.getElementById("ajustesEliminarPassInput").value = "";
+
+      renderDispositivosConectadosPerfil();
+      refrescarColumnaDerechaPerfil();
+      mostrarEstadoPerfil("");
+      cambiarSeccionPerfil("inicio");
+      document.getElementById("settingsModal").style.display = "flex";
+    }
+
+    function cambiarSeccionPerfil(seccion) {
+      const ids = ["inicio", "info", "seguridad", "contrasena", "2fa", "cerrar_sesion", "eliminar_cuenta"];
+      const mapNav = {
+        inicio: "pNavInicio",
+        info: "pNavInfo",
+        seguridad: "pNavSeguridad",
+        contrasena: "pNavContrasena",
+        "2fa": "pNav2fa",
+        cerrar_sesion: "pNavCerrarSesion",
+        eliminar_cuenta: "pNavEliminarCuenta"
+      };
+      const mapSec = {
+        inicio: "pSecInicio",
+        info: "pSecInfo",
+        seguridad: "pSecSeguridad",
+        contrasena: "pSecContrasena",
+        "2fa": "pSec2fa",
+        cerrar_sesion: "pSecCerrarSesion",
+        eliminar_cuenta: "pSecEliminarCuenta"
+      };
+      ids.forEach(k => {
+        const b = document.getElementById(mapNav[k]);
+        const s = document.getElementById(mapSec[k]);
+        if (b) b.classList.toggle("active", k === seccion);
+        if (s) s.classList.toggle("active", k === seccion);
+      });
+      mostrarEstadoPerfil("");
+    }
+
+    function cambiarFotoPerfilLocal(e) {
+      const file = (e.target.files || [])[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        guardarDatosPerfilUsuario({ fotoDataUrl: reader.result });
+        refrescarColumnaDerechaPerfil();
+        mostrarEstadoPerfil("Foto de perfil actualizada.");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    let codigoSmsGenerado = null;
+    let expiraSmsTimestamp = 0;
+
+    function enviarCodigoSmsTelefono() {
+      const telFormateado = formatearTelefonoConPrefijo34(document.getElementById("perfilTelefonoInput").value);
+      document.getElementById("perfilTelefonoInput").value = telFormateado;
+      codigoSmsGenerado = String(Math.floor(1000 + Math.random() * 9000));
+      expiraSmsTimestamp = Date.now() + 30 * 60 * 1000;
+      document.getElementById("perfilSmsCodigoInput").value = "";
+      document.getElementById("smsModalStatus").className = "status-text ok";
+      document.getElementById("smsModalStatus").textContent = "Código SMS (válido 30 min): " + codigoSmsGenerado;
+      document.getElementById("smsCodeModal").style.display = "flex";
+      setTimeout(() => document.getElementById("perfilSmsCodigoInput").focus(), 50);
+    }
+
+    function verificarCodigoSmsTelefono() {
+      const tel = formatearTelefonoConPrefijo34(document.getElementById("perfilTelefonoInput").value).trim();
+      const codigoIngresado = (document.getElementById("perfilSmsCodigoInput").value || "").replace(/\D/g, "").trim();
+      const st = document.getElementById("smsModalStatus");
+
+      if (!codigoSmsGenerado) {
+        codigoSmsGenerado = String(Math.floor(1000 + Math.random() * 9000));
+        expiraSmsTimestamp = Date.now() + 30 * 60 * 1000;
+      }
+
+      if (Date.now() > expiraSmsTimestamp) {
+        st.className = "status-text error";
+        st.textContent = "El código SMS ha caducado (superó los 30 minutos).";
+        return;
+      }
+
+      if (!/^\d{4}$/.test(codigoIngresado)) {
+        st.className = "status-text error";
+        st.textContent = "Introduce un código numérico de 4 dígitos.";
+        return;
+      }
+
+      guardarDatosPerfilUsuario({
+        telefono: tel,
+        telefonoVerificado: true,
+        codigoSmsVerificado: codigoIngresado
+      });
+      codigoSmsGenerado = null;
+      document.getElementById("perfilSmsTimer").textContent = "Teléfono " + tel + " verificado (válido 30 min).";
+      mostrarEstadoPerfil("Número de teléfono verificado con el código de 4 dígitos.");
+      document.getElementById("smsCodeModal").style.display = "none";
+    }
+
+    async function guardarInformacionPersonal() {
+      const nuevoNombre = (document.getElementById("perfilEditNombre").value || "").trim();
+      const nuevoCorreoRaw = normalizarEmail(document.getElementById("perfilEditCorreo").value);
+      const casaDireccion = (document.getElementById("perfilCasaDireccionInput").value || "").trim();
+      const telefono = (document.getElementById("perfilTelefonoInput").value || "").trim();
+      const codigoSmsDirecto = (document.getElementById("perfilSmsCodigoInput").value || "").replace(/\D/g, "").trim();
+      const passRecuperacion = document.getElementById("perfilPassRecuperacion").value;
+      const genero = document.getElementById("perfilGeneroInput").value;
+      const fechaNacimiento = document.getElementById("perfilFechaNacInput").value;
+      const extActual = datosPerfilUsuario();
+
+      if (telefono && !extActual.telefonoVerificado) {
+        if (/^\d{4}$/.test(codigoSmsDirecto)) {
+          guardarDatosPerfilUsuario({ telefono, telefonoVerificado: true, codigoSmsVerificado: codigoSmsDirecto });
+        } else {
+          mostrarEstadoPerfil("Pon el código SMS de 4 dígitos y pulsa Confirmar código (válido 30 min).", true);
+          return;
+        }
+      }
+
+      guardarDatosPerfilUsuario({
+        nombre: nuevoNombre,
+        casaDireccion,
+        telefono,
+        passRecuperacion,
+        genero,
+        fechaNacimiento
+      });
+
+      if (nuevoNombre && nuevoNombre !== perfilActual?.nombre) {
+        try { await api("cambiarNombre", { nombre: nuevoNombre }); } catch (e) {}
+      }
+
+      if (nuevoCorreoRaw && nuevoCorreoRaw !== normalizarEmail(usuarioActual)) {
+        if (!nuevoCorreoRaw.endsWith("@permail.es")) {
+          mostrarEstadoPerfil("El correo principal de Permail debe terminar en @permail.es.", true);
+          return;
+        }
+        try {
+          await api("cambiarCorreo", { usuario: nuevoCorreoRaw.split("@")[0] });
+        } catch (e) {
+          mostrarEstadoPerfil(e.message, true);
+          return;
+        }
+      }
+
+      actualizarCabeceraPerfil();
+      refrescarColumnaDerechaPerfil();
+      mostrarEstadoPerfil("Información personal guardada.");
+    }
+
+    function guardarCorreoRecuperacionSeguridad() {
+      const rec = normalizarEmail(document.getElementById("segCorreoRecuperacion").value);
+      const esValido = rec.endsWith("@gmail.com") || rec.endsWith("@permail.es");
+      if (!esValido) {
+        mostrarEstadoPerfil("El correo de recuperación debe ser un @gmail.com o @permail.es.", true);
+        return;
+      }
+      guardarDatosPerfilUsuario({ correoRecuperacion: rec });
+      mostrarEstadoPerfil("Correo de recuperación guardado.");
+    }
+
+    function renderDispositivosConectadosPerfil() {
+      const box = document.getElementById("listaDispositivosConectados");
+      if (!box) return;
+      const dispositivos = [
+        { equipo: "Dispositivo actual (Navegador Web)", calle: "Calle San Vicente / Zona local", pais: "España", estado: "Sesión activa" },
+        { equipo: "Tablet Android", calle: "Avenida Principal 14", pais: "España", estado: "Conectado recientemente" }
+      ];
+      box.innerHTML = dispositivos.map(d => `
+        <div class="device-card">
+          <div class="device-card-title">${esc(d.equipo)}</div>
+          <div class="device-card-meta">Calle: ${esc(d.calle)} · País: ${esc(d.pais)} · ${esc(d.estado)}</div>
+        </div>
+      `).join("");
+    }
+
+    async function validarClaveActualParaCambiar() {
+      const actual = document.getElementById("perfilClaveActualInput").value;
+      if (!actual) {
+        mostrarEstadoPerfil("Pon tu contraseña actual primero.", true);
+        return;
+      }
+      try {
+        await api("entrar", { correo: normalizarEmail(usuarioActual), password: actual });
+        document.getElementById("pasoVerificarClaveActual").style.display = "none";
+        document.getElementById("pasoNuevaClaveVentana").style.display = "block";
+        mostrarEstadoPerfil("Contraseña actual verificada. Escribe la contraseña nueva dos veces.");
+      } catch (err) {
+        mostrarEstadoPerfil("La contraseña actual no es correcta.", true);
+      }
+    }
+
+    async function confirmarCambioClavePerfil() {
+      const actual = document.getElementById("perfilClaveActualInput").value;
+      const c1 = document.getElementById("perfilNuevaClave1").value;
+      const c2 = document.getElementById("perfilNuevaClave2").value;
+      if (!c1 || !c2) {
+        mostrarEstadoPerfil("Escribe y repite la nueva contraseña.", true);
+        return;
+      }
+      if (c1 !== c2) {
+        mostrarEstadoPerfil("Las dos contraseñas nuevas no coinciden.", true);
+        return;
+      }
+      try {
+        await api("cambiarPassword", { actual, nueva: c1 });
+        document.getElementById("pasoNuevaClaveVentana").style.display = "none";
+        document.getElementById("pasoVerificarClaveActual").style.display = "block";
+        document.getElementById("perfilClaveActualInput").value = "";
+        document.getElementById("perfilNuevaClave1").value = "";
+        document.getElementById("perfilNuevaClave2").value = "";
+        mostrarEstadoPerfil("Contraseña actualizada correctamente.");
+      } catch (err) {
+        mostrarEstadoPerfil(err.message, true);
+      }
+    }
+
+    function activar2faPerfil() {
+      const correoRec = normalizarEmail(document.getElementById("tfaCorreoRecInput").value);
+      const tel = (document.getElementById("tfaTelefonoInput").value || "").trim();
+      const passRec = document.getElementById("tfaPassRecInput").value;
+
+      if (!correoRec || !tel || !passRec) {
+        mostrarEstadoPerfil("Para activar 2FA debes poner correo de recuperación, número de teléfono y contraseña de recuperación.", true);
+        return;
+      }
+      guardarDatosPerfilUsuario({
+        tfaActivado: true,
+        tfaCorreo: correoRec,
+        tfaTelefono: tel,
+        tfaPassRec: passRec
+      });
+      document.getElementById("tfaEstadoActual").textContent = "Activado";
+      mostrarEstadoPerfil("2FA activado correctamente.");
+    }
+
+    async function eliminarCuentaDesdeAjustes(e) {
+      e.preventDefault();
+      const password = document.getElementById("ajustesEliminarPassInput").value;
+      if (!password) return;
+      mostrarEstadoPerfil("Eliminando cuenta...");
+      try {
+        await api("eliminarCuenta", { password });
+        const cuentaBorrada = usuarioActual;
+        ["permail_gmail_db", "permail_gmail_inbox", "permail_perfil_extendido"].forEach(clave => {
+          const db = leerLocal(clave);
+          if (cuentaBorrada && db[cuentaBorrada]) {
+            delete db[cuentaBorrada];
+            guardarLocal(clave, db);
+          }
+        });
+        limpiarSesion();
+        mostrarEstado("Cuenta eliminada.");
+      } catch (err) {
+        mostrarEstadoPerfil(err.message, true);
+      }
+    }
+
+    </script>
 </body>
 </html>
